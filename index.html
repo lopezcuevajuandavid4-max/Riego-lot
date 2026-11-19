@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -83,20 +83,26 @@
       transition: max-width 0.4s ease;
     }
 
-    header {
+    /* =========================================================================
+       CABECERA DEFINITIVA EN 3 NIVELES (0.72fr CONEXIÓN / 1.28fr HERRAMIENTAS)
+       ========================================================================= */
+    header.sgra-header {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 16px;
-      padding: 16px 20px;
+      padding: 16px 18px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
+      flex-direction: column;
       gap: 12px;
       box-shadow: 0 4px 15px var(--shadow-color);
     }
 
-    .brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    /* NIVEL 1: LOGO + TÍTULO */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
     .brand-icon {
       width: 42px;
@@ -111,17 +117,30 @@
       flex-shrink: 0;
     }
 
-    .brand-title-row {
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-title);
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 0.75rem;
+      color: var(--text-sub);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    /* NIVEL 2: PÍLDORAS DE ESTADO + TEMA */
+    .header-status-cluster {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--card-border);
     }
 
-    .brand-text h1 { font-size: 1.15rem; font-weight: 800; color: var(--text-title); }
-    .brand-text p { font-size: 0.75rem; color: var(--text-sub); font-weight: 500; margin-top: 2px; }
-
-    /* BOTONES CÁPSULA DE PESTAÑA DE CANAL (BLUETOOTH BLE vs WIFI NUBE 24/7) */
     .channel-capsules-group {
       display: inline-flex;
       align-items: center;
@@ -132,28 +151,28 @@
     .channel-capsule-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 13px;
+      gap: 7px;
+      padding: 0 13px;
       border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 800;
+      font-size: 0.75rem;
+      font-weight: 700;
       border: 1.5px solid var(--card-border);
       background: var(--inner-bg);
       color: var(--text-sub);
       cursor: pointer;
       user-select: none;
-      transition: all 0.22s ease;
+      transition: all 0.2s ease;
+      height: 34px;
     }
 
     .channel-capsule-btn:hover {
-      transform: translateY(-1px);
       border-color: var(--agri-blue);
       color: var(--text-title);
     }
 
     .channel-capsule-btn .cap-dot {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: #94a3b8;
       transition: all 0.25s ease;
@@ -163,14 +182,14 @@
       border-color: var(--agri-blue);
       background: var(--agri-blue-light);
       color: var(--agri-blue);
-      box-shadow: 0 2px 10px rgba(2, 132, 199, 0.25);
+      box-shadow: 0 2px 10px rgba(2, 132, 199, 0.22);
     }
 
     .channel-capsule-btn.cloud.selected-tab {
       border-color: #10b981;
       background: rgba(16, 185, 129, 0.16);
       color: var(--agri-green);
-      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.25);
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.22);
     }
 
     .channel-capsule-btn.ble.live-channel .cap-dot {
@@ -183,63 +202,180 @@
       box-shadow: 0 0 8px #34d399;
     }
 
-    /* PANEL DE PESTAÑA ACTIVA (BLUETOOTH vs WIFI NUBE 24/7) */
-    .channel-tab-bar {
-      background: var(--card-bg);
+    /* NIVEL 3: GRID 2 COLUMNAS LADO A LADO (0.72fr IZQUIERDA / 1.28fr DERECHA) */
+    .header-panels-grid {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 780px) {
+      .header-panels-grid { grid-template-columns: 1fr; }
+    }
+
+    .sub-panel-card {
+      background: var(--inner-bg);
       border: 1px solid var(--card-border);
       border-radius: 14px;
-      padding: 12px 18px;
+      padding: 13px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .sub-panel-card.ble-accent { border-left: 4px solid var(--agri-blue); }
+    .sub-panel-card.cloud-accent { border-left: 4px solid #10b981; }
+
+    .sub-panel-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      box-shadow: 0 4px 12px var(--shadow-color);
+      gap: 8px;
+      flex-wrap: nowrap;
     }
 
-    .channel-tab-bar.ble-mode { border-left: 4px solid var(--agri-blue); }
-    .channel-tab-bar.cloud-mode { border-left: 4px solid #10b981; }
-
-    .channel-tab-info {
+    .sub-panel-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+      color: var(--text-sub);
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex: 1;
-      min-width: 240px;
+      gap: 6px;
+      white-space: nowrap;
     }
 
     .channel-tab-actions {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .cloud-actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
     }
 
     .cloud-url-input {
-      height: 38px !important;
-      font-size: 0.76rem !important;
-      min-width: 260px;
+      height: 36px !important;
+      font-size: 0.75rem !important;
+      width: 100%;
       padding: 0 10px !important;
+      background: var(--card-bg) !important;
     }
 
-    .header-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-    .voice-toggle-box {
+    /* FILA ÚNICA DE 5 HERRAMIENTAS A LA DERECHA */
+    .tools-chips-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      background: var(--inner-bg);
+      gap: 7px;
+      flex-wrap: nowrap;
+      width: 100%;
+    }
+
+    @media (max-width: 1050px) {
+      .tools-chips-row { flex-wrap: wrap; }
+    }
+
+    .tool-chip-btn {
+      background: var(--card-bg);
+      color: var(--text-title);
       border: 1px solid var(--card-border);
-      padding: 6px 12px;
-      border-radius: 20px;
-      height: 40px;
+      padding: 0 11px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.74rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 36px;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .tool-chip-btn:hover {
+      border-color: var(--agri-blue);
+      opacity: 0.92;
+    }
+
+    .voice-toggle-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 0 10px;
+      border-radius: 9px;
+      height: 36px;
+      white-space: nowrap;
+      flex: 1;
+    }
+
+    .db-actions-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--card-border);
+    }
+
+    .btn-csv-master {
+      background: var(--agri-green-light);
+      color: var(--agri-green);
+      border: 1.5px solid var(--agri-green);
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      height: 42px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-csv-master:hover {
+      background: var(--agri-green);
+      color: #ffffff;
+    }
+
+    .btn-reset-db {
+      height: 42px;
+      padding: 0 10px;
+      border-radius: 9px;
+      border: 1.5px solid var(--agri-red);
+      background: rgba(239, 68, 68, 0.12);
+      color: var(--agri-red);
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-reset-db:hover {
+      background: var(--agri-red);
+      color: #ffffff;
     }
 
     .switch-voice {
       position: relative;
       display: inline-block;
-      width: 38px;
-      height: 20px;
+      width: 32px;
+      height: 17px;
+      flex-shrink: 0;
     }
 
     .switch-voice input { opacity: 0; width: 0; height: 0; }
@@ -256,8 +392,8 @@
     .slider-voice:before {
       position: absolute;
       content: "";
-      height: 14px;
-      width: 14px;
+      height: 11px;
+      width: 11px;
       left: 3px;
       bottom: 3px;
       background-color: white;
@@ -266,19 +402,20 @@
     }
 
     input:checked + .slider-voice { background-color: var(--agri-green); }
-    input:checked + .slider-voice:before { transform: translateX(18px); }
+    input:checked + .slider-voice:before { transform: translateX(15px); }
 
     .badge-status {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 12px;
+      padding: 0 13px;
       background: rgba(239, 68, 68, 0.12);
       border: 1px solid var(--agri-red);
-      border-radius: 20px;
-      font-size: 0.75rem;
+      border-radius: 999px;
+      font-size: 0.73rem;
       font-weight: 700;
       color: var(--agri-red);
+      height: 34px;
     }
 
     .badge-status.connected {
@@ -295,18 +432,18 @@
     }
 
     .telemetry-timestamp-pill {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 11px;
+      padding: 0 12px;
       background: var(--inner-bg);
       border: 1px solid var(--card-border);
-      border-radius: 20px;
+      border-radius: 999px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 600;
       color: var(--text-sub);
-      height: 36px;
+      height: 34px;
     }
 
     .telemetry-timestamp-pill.live { border-color: var(--agri-green); color: var(--agri-green); }
@@ -316,16 +453,15 @@
     .cmd-sync-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: 20px;
+      gap: 5px;
+      padding: 0 9px;
+      border-radius: 8px;
       font-size: 0.68rem;
       font-weight: 700;
-      background: var(--inner-bg);
+      background: var(--card-bg);
       border: 1px solid var(--card-border);
       color: var(--text-sub);
-      height: 36px;
-      max-width: 240px;
+      height: 28px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -428,50 +564,72 @@
       background: var(--inner-bg);
       color: var(--text-title);
       border: 1px solid var(--card-border);
-      padding: 8px 10px;
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
       cursor: pointer;
-      font-size: 1rem;
-      height: 40px;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn-ble {
       background: var(--agri-blue);
       color: #ffffff;
       border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.8rem;
+      padding: 0 16px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 0.84rem;
       cursor: pointer;
-      height: 38px;
+      height: 42px;
+      width: 100%;
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
+
+    .btn-ble:hover { opacity: 0.92; }
 
     .btn-cloud {
       background: #10b981;
       color: #ffffff;
       border: none;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.8rem;
+      padding: 0 14px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 0.84rem;
       cursor: pointer;
-      height: 38px;
+      height: 42px;
+      width: 100%;
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
     }
+
+    .btn-cloud:hover { opacity: 0.92; }
 
     .btn-ble-disconnect {
       background: rgba(239, 68, 68, 0.14);
       color: var(--agri-red);
       border: 1px solid var(--agri-red);
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 0 12px;
+      border-radius: 9px;
       font-weight: 700;
       font-size: 0.78rem;
       cursor: pointer;
-      height: 38px;
+      height: 42px;
       display: none;
       align-items: center;
+      justify-content: center;
       gap: 4px;
+      white-space: nowrap;
     }
 
     .btn-ble-disconnect:hover { background: rgba(239, 68, 68, 0.24); }
@@ -605,18 +763,19 @@
 
     .soil-clock-pill {
       position: absolute;
-      top: 5px;
-      left: 6px;
-      background: rgba(15, 23, 42, 0.62);
+      top: 6px;
+      left: 7px;
+      background: rgba(15, 23, 42, 0.65);
       color: #f8fafc;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.56rem;
+      font-size: 0.6rem;
       font-weight: 700;
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 999px;
       z-index: 6;
       letter-spacing: 0.3px;
       backdrop-filter: blur(2px);
+      pointer-events: none;
     }
 
     .soil-stars-layer {
@@ -848,7 +1007,6 @@
 
     .metrics-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
     @media (max-width: 1024px) { .metrics-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 650px) { .metrics-grid { grid-template-columns: repeat(2, 1fr); } }
 
     .metric-card {
       background: var(--inner-bg); border: 1px solid var(--card-border); border-radius: 16px;
@@ -992,7 +1150,6 @@
     .weather-status-panel.stale-weather { border-color: var(--agri-amber); background: rgba(217, 119, 6, 0.08); }
     .weather-status-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
 
-    /* ESTILOS HORARIOS DE DESCANSO LIMPIOS */
     .schedule-time-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1003,6 +1160,61 @@
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       margin-top: 12px;
+    }
+
+    .history-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      background: var(--inner-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+    }
+
+    .history-range-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-range-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-sub);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-range-pill:hover {
+      border-color: var(--agri-blue);
+      color: var(--text-title);
+    }
+
+    .btn-range-pill.active {
+      background: var(--agri-blue);
+      border-color: var(--agri-blue);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
+    }
+
+    .history-stats-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 5px 10px;
+      border-radius: 8px;
     }
 
     .financial-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; }
@@ -1074,7 +1286,7 @@
     @media (max-width: 768px) {
       body { padding: 10px; }
       .dashboard-container { gap: 12px; }
-      header { padding: 14px; }
+      header.sgra-header { padding: 14px; }
       .brand-text h1 { font-size: 1.02rem; }
       .accordion-header { padding: 12px 14px; }
       .accordion-card.open .accordion-body { padding: 14px; }
@@ -1093,96 +1305,66 @@
         width: 100%;
       }
 
-      .channel-tab-bar { padding: 12px 14px; }
       .channel-tab-actions { width: 100%; }
       .cloud-url-input { min-width: 0; width: 100%; }
       .channel-tab-actions button { flex: 1; }
+      .db-actions-pair { grid-template-columns: 1fr; }
 
-      .header-controls {
-        width: 100%;
-        justify-content: space-between;
-      }
-      .voice-toggle-box {
-        flex: 1;
-        justify-content: space-between;
-        padding: 6px 10px;
-      }
-      .badge-status, .telemetry-timestamp-pill, .cmd-sync-pill {
-        width: 100%;
-        justify-content: center;
-        max-width: none;
-      }
+      .header-status-cluster { width: 100%; }
+      .badge-status, .telemetry-timestamp-pill { flex: 1; justify-content: center; }
 
       .flags-bar { grid-template-columns: repeat(2, 1fr); }
-      .metrics-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .metric-card { min-height: 170px; padding: 14px 10px; }
-      .big-num { font-size: 1.15rem; }
+      .metrics-grid { grid-template-columns: 1fr; gap: 10px; }
+      .metric-card { min-height: 165px; padding: 14px 12px; }
+      .big-num { font-size: 1.2rem; }
     }
 
     body.forced-mobile-view .dashboard-container { max-width: 450px !important; padding: 4px; }
+    body.forced-mobile-view .header-panels-grid,
     body.forced-mobile-view .controls-grid,
     body.forced-mobile-view .top-grid,
     body.forced-mobile-view .financial-grid,
     body.forced-mobile-view .phenology-grid { grid-template-columns: 1fr !important; }
     body.forced-mobile-view .span-2-desktop { grid-column: span 1 !important; }
-    body.forced-mobile-view .metrics-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px; }
+    body.forced-mobile-view .metrics-grid { grid-template-columns: 1fr !important; gap: 10px; }
     body.forced-mobile-view .flags-bar { grid-template-columns: repeat(2, 1fr) !important; }
     body.forced-mobile-view .soil-card-visual { flex-direction: column; align-items: stretch; text-align: center; }
     body.forced-mobile-view .soil-illustration-box { width: 100%; }
+    body.forced-mobile-view .tools-chips-row { flex-wrap: wrap !important; }
     body.forced-mobile-view .channel-tab-actions { width: 100%; }
     body.forced-mobile-view .cloud-url-input { min-width: 0; width: 100%; }
     body.forced-mobile-view .channel-tab-actions button { flex: 1; }
+    body.forced-mobile-view .db-actions-pair { grid-template-columns: 1fr !important; }
   </style>
 </head>
 <body>
 
   <div class="dashboard-container telemetry-offline" id="dashContainer">
 
-    <!-- HEADER SUPERIOR -->
-    <header>
+    <!-- CABECERA DEFINITIVA EN 3 NIVELES (0.72fr CONEXIÓN / 1.28fr HERRAMIENTAS) -->
+    <header class="sgra-header">
+      <!-- NIVEL 1: IDENTIDAD DEL SISTEMA -->
       <div class="brand">
         <div class="brand-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>
         </div>
         <div class="brand-text">
-          <div class="brand-title-row">
-            <h1>Sistema de Gestión de Riego Automatizado</h1>
-            <div class="channel-capsules-group" role="tablist" aria-label="Seleccionar pestaña de conexión">
-              <button type="button" id="capsuleBLE" class="channel-capsule-btn ble selected-tab" onclick="cambiarPestanaConexion('BLE')" title="Abrir pestaña de conexión directa Bluetooth BLE">
-                <span class="cap-dot"></span> Bluetooth BLE
-              </button>
-              <button type="button" id="capsuleCloud" class="channel-capsule-btn cloud" onclick="cambiarPestanaConexion('CLOUD')" title="Abrir pestaña de enlace remoto WiFi · Nube 24/7">
-                <span class="cap-dot"></span> WiFi · Nube 24/7
-              </button>
-            </div>
-          </div>
+          <h1>Sistema de Gestión de Riego Automatizado</h1>
           <p>Monitoreo Microclimático, Control Fenológico y Gestión Hídrica — Arduino Uno R4 WiFi</p>
         </div>
       </div>
-      <div class="header-controls">
-        <button id="btnThemeToggle" class="btn-theme" onclick="alternarTemaManual()" title="Cambiar Tema">☀️</button>
-        <button id="btnDeviceMode" class="btn-flat" onclick="toggleModoDispositivo()" style="height:40px;" title="Cambiar Vista Móvil / Escritorio">📱 Móvil</button>
 
-        <div class="voice-toggle-box" title="Activar/Desactivar Micrófono para Comandos de Voz">
-          <span style="font-size:0.74rem; font-weight:700;">🎙️ Escuchar</span>
-          <label class="switch-voice">
-            <input type="checkbox" id="chkVoiceMaster" onchange="gestionarSwitchVozMaster(this.checked)">
-            <span class="slider-voice"></span>
-          </label>
+      <!-- NIVEL 2: PÍLDORAS DE CANAL, ESTADO, ÚLTIMA TRAMA Y TEMA -->
+      <div class="header-status-cluster">
+        <div class="channel-capsules-group" role="tablist" aria-label="Seleccionar pestaña de conexión">
+          <button type="button" id="capsuleBLE" class="channel-capsule-btn ble selected-tab" onclick="cambiarPestanaConexion('BLE')" title="Abrir pestaña de conexión directa Bluetooth BLE">
+            <span class="cap-dot"></span> Bluetooth BLE
+          </button>
+          <button type="button" id="capsuleCloud" class="channel-capsule-btn cloud" onclick="cambiarPestanaConexion('CLOUD')" title="Abrir pestaña de enlace remoto WiFi · Nube 24/7">
+            <span class="cap-dot"></span> WiFi · Nube 24/7
+          </button>
         </div>
 
-        <div class="voice-toggle-box" title="Activar/Desactivar Confirmación Hablada del Asistente">
-          <span style="font-size:0.74rem; font-weight:700;">🗣️ Respuesta</span>
-          <label class="switch-voice">
-            <input type="checkbox" id="chkVoiceFeedback" checked onchange="gestionarSwitchFeedbackVoz(this.checked)">
-            <span class="slider-voice"></span>
-          </label>
-        </div>
-
-        <button id="btnVoiceMic" class="btn-flat btn-voice" onclick="toggleReconocimientoVozManualmente()" style="height:40px;">🎙️ Micro</button>
-        <button id="btnAlerts" class="btn-flat btn-alert" style="height:40px;" onclick="solicitarPermisoNotificaciones()">🔔 Alertas OFF</button>
-        <button class="btn-flat" style="color:var(--agri-green); height:40px;" onclick="exportarCSV()">📥 CSV</button>
-        
         <div id="statusBadge" class="badge-status">
           <span class="dot"></span> <span id="statusText">SIN CONEXIÓN</span>
           <span id="rssiVal" style="font-size:0.65rem; opacity:0.85; margin-left:2px;"></span>
@@ -1193,42 +1375,85 @@
           <span id="txtLastTelemetryTime">Última: Sin tramas</span>
         </div>
 
-        <div id="cmdSyncBadge" class="cmd-sync-pill" title="Estado de confirmación de comandos enviados al Arduino">
-          <span>🔁</span>
-          <span id="txtCmdSyncStatus">Comandos: Listo</span>
-        </div>
+        <button id="btnThemeToggle" class="btn-theme" onclick="alternarTemaManual()" title="Cambiar Tema">🌙</button>
+      </div>
+
+      <!-- NIVEL 3: GRID 2 COLUMNAS LADO A LADO (IZQUIERDA: CONEXIÓN | DERECHA: HERRAMIENTAS + DATOS) -->
+      <div class="header-panels-grid">
+
+        <!-- COLUMNA IZQUIERDA (0.72fr): CONEXIÓN ACTIVA SIN TEXTOS INNECESARIOS -->
+        <section id="panelPestanaBLE" class="sub-panel-card ble-accent">
+          <div class="sub-panel-head">
+            <span class="sub-panel-title" style="color:var(--agri-blue);">📶 BLUETOOTH BLE</span>
+            <div class="cmd-sync-pill" id="cmdSyncBadgeBLE" title="Estado de confirmación de comandos enviados al Arduino">
+              <span>🔁</span>
+              <span class="txt-cmd-sync">Comandos: Listo</span>
+            </div>
+          </div>
+          <div class="channel-tab-actions">
+            <button id="btnConnectBLE" class="btn-ble" onclick="conectarBLE()">⚡ Conectar BLE</button>
+            <button id="btnDisconnectBLE" class="btn-ble-disconnect" onclick="desconectarBLEManual()" title="Desconectar BLE o cancelar reconexión automática">⏏️ Desconectar</button>
+          </div>
+        </section>
+
+        <section id="panelPestanaCloud" class="sub-panel-card cloud-accent" style="display:none;">
+          <div class="sub-panel-head">
+            <span class="sub-panel-title" style="color:var(--agri-green);">☁️ WIFI · NUBE 24/7</span>
+            <div class="cmd-sync-pill" id="cmdSyncBadgeCloud" title="Estado de confirmación de comandos enviados al Arduino">
+              <span>🔁</span>
+              <span class="txt-cmd-sync">Comandos: Listo</span>
+            </div>
+          </div>
+          <div class="cloud-actions-stack">
+            <input type="text" id="inputFirebaseUrl" class="cloud-url-input" placeholder="https://tu-proyecto-default-rtdb.firebaseio.com/TuClave" value="">
+            <div class="channel-tab-actions">
+              <button id="btnConnectCloud" class="btn-cloud" onclick="conectarNubeCloud()">☁️ Conectar Nube</button>
+              <button id="btnDisconnectCloud" class="btn-ble-disconnect" onclick="desconectarNubeCloud()">⏏️ Salir</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- COLUMNA DERECHA (1.28fr): 5 BOTONES EN UNA LÍNEA + CSV MAESTRO Y REINICIAR BD -->
+        <section class="sub-panel-card">
+          <div class="sub-panel-head">
+            <span class="sub-panel-title">🛠️ HERRAMIENTAS DE CONTROL Y DATOS</span>
+          </div>
+
+          <div class="tools-chips-row">
+            <button id="btnDeviceMode" class="tool-chip-btn" onclick="toggleModoDispositivo()" title="Cambiar Vista Móvil / Escritorio">📱 Móvil</button>
+
+            <div class="voice-toggle-box" title="Activar/Desactivar Micrófono para Comandos de Voz">
+              <span style="font-size:0.73rem; font-weight:700;">🎙️ Escuchar</span>
+              <label class="switch-voice">
+                <input type="checkbox" id="chkVoiceMaster" onchange="gestionarSwitchVozMaster(this.checked)">
+                <span class="slider-voice"></span>
+              </label>
+            </div>
+
+            <div class="voice-toggle-box" title="Activar/Desactivar Confirmación Hablada del Asistente">
+              <span style="font-size:0.73rem; font-weight:700;">🗣️ Respuesta</span>
+              <label class="switch-voice">
+                <input type="checkbox" id="chkVoiceFeedback" checked onchange="gestionarSwitchFeedbackVoz(this.checked)">
+                <span class="slider-voice"></span>
+              </label>
+            </div>
+
+            <button id="btnVoiceMic" class="tool-chip-btn btn-voice" onclick="toggleReconocimientoVozManualmente()">🎤 Micro</button>
+            <button id="btnAlerts" class="tool-chip-btn btn-alert" onclick="solicitarPermisoNotificaciones()">🔔 Alertas OFF</button>
+          </div>
+
+          <div class="db-actions-pair">
+            <button type="button" class="btn-csv-master" onclick="exportarCSVGeneral()" title="Descargar CSV Maestro Unificado (Nube 24/7 + Últimas 24h + Ciclo Completo)">
+              📥 CSV Maestro
+            </button>
+            <button type="button" class="btn-reset-db" onclick="reiniciarBaseDatosCampana()" title="Limpiar registros locales previos antes de iniciar una nueva prueba">
+              🗑️ Reiniciar BD Campaña
+            </button>
+          </div>
+        </section>
+
       </div>
     </header>
-
-    <!-- BARRA DE PESTAÑA ACTIVA: BLUETOOTH BLE vs WIFI · NUBE 24/7 -->
-    <div id="panelPestanaBLE" class="channel-tab-bar ble-mode">
-      <div class="channel-tab-info">
-        <span style="font-size:1.1rem;">📶</span>
-        <div>
-          <div style="font-size:0.8rem; font-weight:800; color:var(--agri-blue);">PESTAÑA BLUETOOTH BLE (Control Local Directo)</div>
-          <div style="font-size:0.72rem; color:var(--text-sub);">Conecta directamente al Arduino Uno R4 a corta distancia. Al activarlo se pausa la nube para evitar cruces.</div>
-        </div>
-      </div>
-      <div class="channel-tab-actions">
-        <button id="btnConnectBLE" class="btn-ble" onclick="conectarBLE()">⚡ Conectar BLE</button>
-        <button id="btnDisconnectBLE" class="btn-ble-disconnect" onclick="desconectarBLEManual()" title="Desconectar BLE o cancelar reconexión automática">⏏️ Desconectar</button>
-      </div>
-    </div>
-
-    <div id="panelPestanaCloud" class="channel-tab-bar cloud-mode" style="display:none;">
-      <div class="channel-tab-info">
-        <span style="font-size:1.1rem;">☁️</span>
-        <div>
-          <div style="font-size:0.8rem; font-weight:800; color:var(--agri-green);">PESTAÑA WIFI · NUBE 24/7 (Telemetría Remota Persistente)</div>
-          <div style="font-size:0.72rem; color:var(--text-sub);">Pega tu enlace de Firebase con tu clave al final una sola vez; quedará guardado automáticamente en este dispositivo.</div>
-        </div>
-      </div>
-      <div class="channel-tab-actions">
-        <input type="text" id="inputFirebaseUrl" class="cloud-url-input" placeholder="https://tu-proyecto-default-rtdb.firebaseio.com/TuClave" value="">
-        <button id="btnConnectCloud" class="btn-cloud" onclick="conectarNubeCloud()">☁️ Conectar Nube 24/7</button>
-        <button id="btnDisconnectCloud" class="btn-ble-disconnect" onclick="desconectarNubeCloud()">⏏️ Desconectar Nube</button>
-      </div>
-    </div>
 
     <!-- BANNER DE CONFIGURACIÓN PENDIENTE (INFILTRACIÓN PROTEGIDA) -->
     <div id="bannerConfigPendiente" class="pending-banner">
@@ -1410,7 +1635,10 @@
       </div>
       <div class="accordion-body">
         <div class="phenology-grid">
-          <div class="pheno-stage-art" id="phenoSvgContainer"></div>
+          <div class="pheno-stage-art">
+            <div class="soil-clock-pill" id="phenoClockBadge">--:--</div>
+            <div id="phenoSvgContainer" style="width:100%; height:100%;"></div>
+          </div>
 
           <div style="background:var(--inner-bg); border:1px solid var(--card-border); border-radius:12px; padding:14px;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
@@ -1635,13 +1863,23 @@
       </div>
     </div>
 
-    <!-- TARJETA 5: TENDENCIA HISTÓRICA -->
+    <!-- TARJETA 5: TENDENCIA HISTÓRICA AMBIENTAL -->
     <div class="accordion-card open" id="cardGrafico">
       <div class="accordion-header" onclick="toggleAcordeon('cardGrafico')">
-        <div class="accordion-title">📈 5. Curva Histórica de Telemetría (Suelo, Clima)</div>
+        <div class="accordion-title">📈 5. Curva Histórica de Condiciones Ambientales (Suelo, Temp y Aire)</div>
         <span class="accordion-icon">▼</span>
       </div>
       <div class="accordion-body">
+        <div class="history-toolbar">
+          <div class="history-range-group" role="group" aria-label="Ventana temporal de gráficos">
+            <button type="button" id="btnRangeLIVE" class="btn-range-pill active" onclick="cambiarVentanaHistorial('LIVE')">⚡ En vivo</button>
+            <button type="button" id="btnRange24H" class="btn-range-pill" onclick="cambiarVentanaHistorial('24H')">🕒 Últimas 24h</button>
+            <button type="button" id="btnRangeCYCLE" class="btn-range-pill" onclick="cambiarVentanaHistorial('CYCLE')">🌱 Todo el Ciclo</button>
+          </div>
+          <div id="lblHistorialStats" class="history-stats-pill">
+            BD Ciclo: 0 pts | Detalle 24h: 0 pts
+          </div>
+        </div>
         <div class="chart-box"><canvas id="lineChart"></canvas></div>
       </div>
     </div>
@@ -1656,8 +1894,8 @@
         <div class="financial-grid">
           <div class="opex-summary-card">
             <div>
-              <div style="font-size:0.72rem; font-weight:800; color:var(--agri-blue); text-transform:uppercase;">Resumen Operativo (EEPROM)</div>
-              <div style="font-size:0.72rem; color:var(--text-sub); margin-top:2px;">Cálculo acumulado persistente en microcontrolador.</div>
+              <div style="font-size:0.72rem; font-weight:800; color:var(--agri-blue); text-transform:uppercase;">Resumen Operativo (EEPROM + Bitácora)</div>
+              <div style="font-size:0.72rem; color:var(--text-sub); margin-top:2px;">Cálculo acumulado persistente en microcontrolador y base de datos de ciclo.</div>
             </div>
             
             <div class="financial-stat">
@@ -1689,7 +1927,10 @@
           </div>
 
           <div>
-            <div style="font-size:0.72rem; font-weight:700; color:var(--text-sub); margin-bottom:6px;">DESGLOSE DE COSTOS ACUMULADOS: AGUA vs. LUZ vs. TOTAL OPEX (S/)</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+              <span style="font-size:0.72rem; font-weight:700; color:var(--text-sub);">DESGLOSE DE COSTOS ACUMULADOS: AGUA vs. LUZ vs. TOTAL OPEX (S/)</span>
+              <span id="lblVentanaFinanciera" style="font-size:0.68rem; font-weight:700; color:var(--agri-blue);">Vista: En vivo</span>
+            </div>
             <div class="chart-box"><canvas id="financialChart"></canvas></div>
           </div>
         </div>
@@ -1807,7 +2048,7 @@
         <div id="consoleLogContainer" class="log-container">
           <div class="log-line">
             <span class="log-time">[--:--:--]</span>
-            <span class="log-msg info">Sistema de gestión de riego preparado. Selecciona Bluetooth BLE o WiFi · Nube 24/7.</span>
+            <span class="log-msg info">Sistema de gestión de riego preparado (V7.3 PRO · 40 campos). Selecciona Bluetooth BLE o WiFi · Nube 24/7.</span>
           </div>
         </div>
       </div>
@@ -1942,45 +2183,60 @@
       }
     };
 
-    const TOTAL_CAMPOS_TELEMETRIA = 37;
-    const ESQUEMA_TELEMETRIA_37 = [
-      { idx: 0,  nombre: 'humSuelo',           tipo: 'float', min: 0,   max: 100,    unidad: '%' },
-      { idx: 1,  nombre: 'temperatura',        tipo: 'float', min: -20, max: 80,     unidad: '°C' },
-      { idx: 2,  nombre: 'humAire',            tipo: 'float', min: 0,   max: 100,    unidad: '%' },
-      { idx: 3,  nombre: 'bomba',              tipo: 'int',   min: 0,   max: 1,      unidad: 'flag' },
-      { idx: 4,  nombre: 'modoViaje',          tipo: 'int',   min: 0,   max: 1,      unidad: 'flag' },
-      { idx: 5,  nombre: 'pinA0_Suelo',        tipo: 'int',   min: 0,   max: 16383,  unidad: 'ADC' },
-      { idx: 6,  nombre: 'pinA1',              tipo: 'int',   min: 0,   max: 16383,  unidad: 'ADC' },
-      { idx: 7,  nombre: 'pinA2',              tipo: 'int',   min: 0,   max: 16383,  unidad: 'ADC' },
-      { idx: 8,  nombre: 'pinA3',              tipo: 'int',   min: 0,   max: 16383,  unidad: 'ADC' },
-      { idx: 9,  nombre: 'pinA4',              tipo: 'int',   min: 0,   max: 16383,  unidad: 'ADC' },
-      { idx: 10, nombre: 'pinA5',              tipo: 'int',   min: 0,   max: 16383,  unidad: 'ADC' },
-      { idx: 11, nombre: 'pinD0',              tipo: 'int',   min: 0,   max: 255,    unidad: 'dig' },
-      { idx: 12, nombre: 'pinD1',              tipo: 'int',   min: 0,   max: 255,    unidad: 'dig' },
-      { idx: 13, nombre: 'pinD2_Flujo',        tipo: 'int',   min: 0,   max: 255,    unidad: 'dig' },
-      { idx: 14, nombre: 'pinD3_MOSFET',       tipo: 'int',   min: 0,   max: 255,    unidad: 'PWM' },
-      { idx: 15, nombre: 'pinD4_DHT',          tipo: 'int',   min: 0,   max: 255,    unidad: 'dig' },
-      { idx: 16, nombre: 'pinD5_Trig',         tipo: 'int',   min: 0,   max: 255,    unidad: 'dig' },
-      { idx: 17, nombre: 'pinD6_Echo',         tipo: 'int',   min: 0,   max: 255,    unidad: 'dig' },
-      { idx: 18, nombre: 'pinD7',              tipo: 'int',   min: 0,   max: 255,    unidad: 'dig' },
-      { idx: 19, nombre: 'pinD8',              tipo: 'int',   min: 0,   max: 255,    unidad: 'dig' },
-      { idx: 20, nombre: 'pinD9',              tipo: 'int',   min: 0,   max: 255,    unidad: 'dig' },
-      { idx: 21, nombre: 'pinD10',             tipo: 'int',   min: 0,   max: 255,    unidad: 'dig' },
-      { idx: 22, nombre: 'pinD11',             tipo: 'int',   min: 0,   max: 255,    unidad: 'dig' },
-      { idx: 23, nombre: 'pinD12',             tipo: 'int',   min: 0,   max: 255,    unidad: 'dig' },
-      { idx: 24, nombre: 'pinD13',             tipo: 'int',   min: 0,   max: 255,    unidad: 'dig' },
-      { idx: 25, nombre: 'pctTanque',          tipo: 'float', min: 0,   max: 100,    unidad: '%' },
-      { idx: 26, nombre: 'flujo',              tipo: 'float', min: 0,   max: 60,     unidad: 'L/m' },
-      { idx: 27, nombre: 'volAcumuladoL',      tipo: 'float', min: 0,   max: 100000, unidad: 'L' },
-      { idx: 28, nombre: 'energiaWh',          tipo: 'float', min: 0,   max: 100000, unidad: 'Wh' },
-      { idx: 29, nombre: 'opex',               tipo: 'float', min: 0,   max: 100000, unidad: 'S/' },
-      { idx: 30, nombre: 'bloqueoLluvia',      tipo: 'int',   min: 0,   max: 1,      unidad: 'flag' },
-      { idx: 31, nombre: 'fuga',               tipo: 'int',   min: 0,   max: 1,      unidad: 'flag' },
-      { idx: 32, nombre: 'umbralDisparo',      tipo: 'float', min: 5,   max: 95,     unidad: '%' },
-      { idx: 33, nombre: 'idCultivo',          tipo: 'int',   min: 1,   max: 5,      unidad: 'ID' },
-      { idx: 34, nombre: 'numEtapa',           tipo: 'int',   min: 1,   max: 6,      unidad: 'etapa' },
-      { idx: 35, nombre: 'flagEtapaPendiente', tipo: 'int',   min: 0,   max: 1,      unidad: 'flag' },
-      { idx: 36, nombre: 'autonomiaDias',      tipo: 'float', min: 0,   max: 99999,  unidad: 'días' }
+    const ESTADOS_HARDWARE_MAP = {
+      0: 'REPOSO',
+      1: 'PULSO_RIEGO',
+      2: 'PAUSA_INFILTRACION',
+      3: 'RIEGO_MANUAL',
+      4: 'BLOQUEO_CLIMA',
+      5: 'BLOQUEO_TANQUE',
+      6: 'ALERTA_FUGA',
+      7: 'BLOQUEO_TUBERIA'
+    };
+
+    const TOTAL_CAMPOS_TELEMETRIA_V73 = 40;
+    const TOTAL_CAMPOS_TELEMETRIA_LEGADO = 37;
+    const ESQUEMA_TELEMETRIA_40 = [
+      { idx: 0,  nombre: 'humSuelo',           tipo: 'float', min: 0,   max: 100,     unidad: '%' },
+      { idx: 1,  nombre: 'temperatura',        tipo: 'float', min: -20, max: 80,      unidad: '°C' },
+      { idx: 2,  nombre: 'humAire',            tipo: 'float', min: 0,   max: 100,     unidad: '%' },
+      { idx: 3,  nombre: 'bomba',              tipo: 'int',   min: 0,   max: 1,       unidad: 'flag' },
+      { idx: 4,  nombre: 'modoViaje',          tipo: 'int',   min: 0,   max: 1,       unidad: 'flag' },
+      { idx: 5,  nombre: 'pinA0_Suelo',        tipo: 'int',   min: 0,   max: 16383,   unidad: 'ADC' },
+      { idx: 6,  nombre: 'pinA1',              tipo: 'int',   min: 0,   max: 16383,   unidad: 'ADC' },
+      { idx: 7,  nombre: 'pinA2',              tipo: 'int',   min: 0,   max: 16383,   unidad: 'ADC' },
+      { idx: 8,  nombre: 'pinA3',              tipo: 'int',   min: 0,   max: 16383,   unidad: 'ADC' },
+      { idx: 9,  nombre: 'pinA4',              tipo: 'int',   min: 0,   max: 16383,   unidad: 'ADC' },
+      { idx: 10, nombre: 'pinA5',              tipo: 'int',   min: 0,   max: 16383,   unidad: 'ADC' },
+      { idx: 11, nombre: 'pinD0',              tipo: 'int',   min: 0,   max: 255,     unidad: 'dig' },
+      { idx: 12, nombre: 'pinD1',              tipo: 'int',   min: 0,   max: 255,     unidad: 'dig' },
+      { idx: 13, nombre: 'pinD2_Flujo',        tipo: 'int',   min: 0,   max: 255,     unidad: 'dig' },
+      { idx: 14, nombre: 'pinD3_MOSFET',       tipo: 'int',   min: 0,   max: 255,     unidad: 'PWM' },
+      { idx: 15, nombre: 'pinD4_DHT',          tipo: 'int',   min: 0,   max: 255,     unidad: 'dig' },
+      { idx: 16, nombre: 'pinD5_Trig',         tipo: 'int',   min: 0,   max: 255,     unidad: 'dig' },
+      { idx: 17, nombre: 'pinD6_Echo',         tipo: 'int',   min: 0,   max: 255,     unidad: 'dig' },
+      { idx: 18, nombre: 'pinD7',              tipo: 'int',   min: 0,   max: 255,     unidad: 'dig' },
+      { idx: 19, nombre: 'pinD8',              tipo: 'int',   min: 0,   max: 255,     unidad: 'dig' },
+      { idx: 20, nombre: 'pinD9',              tipo: 'int',   min: 0,   max: 255,     unidad: 'dig' },
+      { idx: 21, nombre: 'pinD10',             tipo: 'int',   min: 0,   max: 255,     unidad: 'dig' },
+      { idx: 22, nombre: 'pinD11',             tipo: 'int',   min: 0,   max: 255,     unidad: 'dig' },
+      { idx: 23, nombre: 'pinD12',             tipo: 'int',   min: 0,   max: 255,     unidad: 'dig' },
+      { idx: 24, nombre: 'pinD13',             tipo: 'int',   min: 0,   max: 255,     unidad: 'dig' },
+      { idx: 25, nombre: 'pctTanque',          tipo: 'float', min: 0,   max: 100,     unidad: '%' },
+      { idx: 26, nombre: 'flujo',              tipo: 'float', min: 0,   max: 60,      unidad: 'L/m' },
+      { idx: 27, nombre: 'volAcumuladoL',      tipo: 'float', min: 0,   max: 100000,  unidad: 'L' },
+      { idx: 28, nombre: 'energiaWh',          tipo: 'float', min: 0,   max: 100000,  unidad: 'Wh' },
+      { idx: 29, nombre: 'opex',               tipo: 'float', min: 0,   max: 100000,  unidad: 'S/' },
+      { idx: 30, nombre: 'bloqueoLluvia',      tipo: 'int',   min: 0,   max: 1,       unidad: 'flag' },
+      { idx: 31, nombre: 'fuga',               tipo: 'int',   min: 0,   max: 1,       unidad: 'flag' },
+      { idx: 32, nombre: 'umbralDisparo',      tipo: 'float', min: 5,   max: 95,      unidad: '%' },
+      { idx: 33, nombre: 'idCultivo',          tipo: 'int',   min: 1,   max: 5,       unidad: 'ID' },
+      { idx: 34, nombre: 'numEtapa',           tipo: 'int',   min: 1,   max: 6,       unidad: 'etapa' },
+      { idx: 35, nombre: 'flagEtapaPendiente', tipo: 'int',   min: 0,   max: 1,       unidad: 'flag' },
+      { idx: 36, nombre: 'autonomiaDias',      tipo: 'float', min: 0,   max: 99999,   unidad: 'días' },
+      { idx: 37, nombre: 'pulsoSeg',           tipo: 'int',   min: 0,   max: 86400,   unidad: 's' },
+      { idx: 38, nombre: 'infiltracionSeg',    tipo: 'int',   min: 0,   max: 86400,   unidad: 's' },
+      { idx: 39, nombre: 'estadoCodigo',       tipo: 'int',   min: 0,   max: 7,       unidad: 'cód' }
     ];
 
     function validarCultivoYEtapaFenologica(idCultivo, numEtapa) {
@@ -2007,23 +2263,23 @@
       return { valido: true, idCultivo: c, numEtapa: e, cultInfo, maxEtapas };
     }
 
-    function validarTramaTelemetria37(textoBruto) {
+    function validarTramaTelemetria(textoBruto) {
       if (typeof textoBruto !== 'string' || textoBruto.trim() === '') {
         return { valido: false, categoria: 'INCOMPLETA', mensaje: 'Trama vacía recibida.' };
       }
 
       const tokens = textoBruto.trim().split(',');
-      if (tokens.length !== TOTAL_CAMPOS_TELEMETRIA) {
+      if (tokens.length !== TOTAL_CAMPOS_TELEMETRIA_V73 && tokens.length !== TOTAL_CAMPOS_TELEMETRIA_LEGADO) {
         return {
           valido: false,
           categoria: 'INCOMPLETA',
-          mensaje: `Trama incompleta o mal delimitada: se esperaban ${TOTAL_CAMPOS_TELEMETRIA} campos y llegaron ${tokens.length}.`
+          mensaje: `Trama incompleta o mal delimitada: se esperaban ${TOTAL_CAMPOS_TELEMETRIA_V73} (o ${TOTAL_CAMPOS_TELEMETRIA_LEGADO}) campos y llegaron ${tokens.length}.`
         };
       }
 
-      const valores = new Array(TOTAL_CAMPOS_TELEMETRIA);
-      for (let i = 0; i < TOTAL_CAMPOS_TELEMETRIA; i++) {
-        const spec = ESQUEMA_TELEMETRIA_37[i];
+      const valores = new Array(TOTAL_CAMPOS_TELEMETRIA_V73).fill(0);
+      for (let i = 0; i < tokens.length; i++) {
+        const spec = ESQUEMA_TELEMETRIA_40[i];
         const raw = tokens[i].trim();
 
         if (raw === '' || !/^[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?$/.test(raw)) {
@@ -2052,6 +2308,12 @@
         }
 
         valores[i] = num;
+      }
+
+      if (tokens.length === TOTAL_CAMPOS_TELEMETRIA_LEGADO) {
+        valores[37] = 0;
+        valores[38] = 0;
+        valores[39] = valores[3] === 1 ? 1 : 0;
       }
 
       const checkFenologia = validarCultivoYEtapaFenologica(valores[33], valores[34]);
@@ -2108,7 +2370,19 @@
     let desconexionManualSolicitada = false;
     let sesionBLEId = 0;
 
-    let historialDatos = [];
+    // =========================================================================
+    // VARIABLES DE BITÁCORA DUAL DE CICLO COMPLETO (FUENTE DE VERDAD HARDWARE)
+    // =========================================================================
+    const VENTANA_24H_MS = 24 * 60 * 60 * 1000;
+    const INTERVALO_CONSOLIDACION_CICLO_MS = 5 * 60 * 1000;
+    let historialDetalle24h = [];
+    let historialCicloCompleto = [];
+    let ultimoRegistroCicloTs = 0;
+    let ultimoEstadoRiegoCiclo = '';
+    let ultimoPerfilCiclo = '';
+    let ultimoGuardadoDetalleDBTs = 0;
+    let ventanaHistorialActiva = 'LIVE';
+
     let historialDBPromise = null;
     let historialCargaPromise = Promise.resolve();
     let ultimaAlertaTime = 0;
@@ -2215,7 +2489,6 @@
         return;
       }
 
-      // Exclusión mutua estricta: si Bluetooth BLE está conectado o reconectando, se apaga
       if ((bluetoothDevice && bluetoothDevice.gatt && bluetoothDevice.gatt.connected) || autoReconnectActive || reconectandoEnCurso) {
         desconectarBLEManual();
       }
@@ -2230,7 +2503,7 @@
       const leerNube = async () => {
         if (canalActivoTipo !== 'CLOUD' || !firebaseUrlActiva) return;
         try {
-          const res = await fetch(`${firebaseUrlActiva}/riego_r4/telemetria.json`);
+          const res = await fetch(`${firebaseUrlActiva}/riego_r4/telemetria.json`, { cache: 'no-store' });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const trama = await res.json();
           if (typeof trama === 'string' && trama.includes(',')) {
@@ -2260,7 +2533,7 @@
       firebaseUrlActiva = '';
       const btnConn = document.getElementById('btnConnectCloud');
       const btnDisc = document.getElementById('btnDisconnectCloud');
-      if (btnConn) btnConn.innerText = '☁️ Conectar Nube 24/7';
+      if (btnConn) btnConn.innerText = '☁️ Conectar Nube';
       if (btnDisc) btnDisc.style.display = 'none';
 
       if (canalActivoTipo === 'CLOUD') {
@@ -2273,26 +2546,32 @@
     }
 
     function actualizarEstadoSyncComando(estado, texto) {
-      const pill = document.getElementById('cmdSyncBadge');
-      const txt = document.getElementById('txtCmdSyncStatus');
-      if (!pill || !txt) return;
+      const pills = [
+        document.getElementById('cmdSyncBadgeBLE'),
+        document.getElementById('cmdSyncBadgeCloud')
+      ].filter(Boolean);
 
-      pill.classList.remove('sending', 'confirmed', 'failed');
       document.body.classList.remove('command-busy');
-
       if (estado === 'SENDING') {
-        pill.classList.add('sending');
         document.body.classList.add('command-busy');
-        txt.innerText = texto || 'Enviando comando...';
-      } else if (estado === 'CONFIRMED') {
-        pill.classList.add('confirmed');
-        txt.innerText = texto || 'Confirmado por Arduino';
-      } else if (estado === 'FAILED') {
-        pill.classList.add('failed');
-        txt.innerText = texto || 'Sin respuesta / Fallido';
-      } else {
-        txt.innerText = texto || 'Comandos: Listo';
       }
+
+      pills.forEach(pill => {
+        pill.classList.remove('sending', 'confirmed', 'failed');
+        const txt = pill.querySelector('.txt-cmd-sync');
+        if (estado === 'SENDING') {
+          pill.classList.add('sending');
+          if (txt) txt.innerText = texto || 'Enviando comando...';
+        } else if (estado === 'CONFIRMED') {
+          pill.classList.add('confirmed');
+          if (txt) txt.innerText = texto || 'Confirmado por Arduino';
+        } else if (estado === 'FAILED') {
+          pill.classList.add('failed');
+          if (txt) txt.innerText = texto || 'Sin respuesta / Fallido';
+        } else {
+          if (txt) txt.innerText = texto || 'Comandos: Listo';
+        }
+      });
     }
 
     function restaurarControlesAEstadoConfirmado() {
@@ -2346,7 +2625,7 @@
       if (btnDisconnect) {
         const mostrarDesconectar = conectado || autoReconnectActive || reconectandoEnCurso;
         btnDisconnect.style.display = mostrarDesconectar ? 'inline-flex' : 'none';
-        btnDisconnect.innerText = (autoReconnectActive || reconectandoEnCurso) && !conectado ? '✖ Cancelar' : '⏏️ Desconectar';
+        btnDisconnect.innerText = (autoReconnectActive || reconectandoEnCurso) && !conectado ? '✖ Cancelar' : '⏏️ Salir';
       }
     }
 
@@ -2467,18 +2746,24 @@
     }
 
     // =========================================================================
-    // 1. DIAGNÓSTICO DEL SUSTRATO EN TIEMPO REAL, RELOJ Y ÓRBITA SOLAR (TARJETA 1)
+    // 1. DIAGNÓSTICO DEL SUSTRATO EN TIEMPO REAL, RELOJ Y ÓRBITA SOLAR
     // =========================================================================
+    function actualizarRelojesEscena() {
+      const horaTexto = new Date().toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
+      const soilClock = document.getElementById('soilClockBadge');
+      const phenoClock = document.getElementById('phenoClockBadge');
+      if (soilClock) soilClock.innerText = horaTexto;
+      if (phenoClock) phenoClock.innerText = horaTexto;
+    }
+
     function actualizarCieloDiagnosticoSuelo(temp = ultimaTemperaturaSueloUI) {
+      actualizarRelojesEscena();
       const sceneBox = document.getElementById('soilIllustrationBg');
-      const clockBadge = document.getElementById('soilClockBadge');
       const sunOrb = document.getElementById('soilSunOrb');
       if (!sceneBox || !sunOrb) return;
 
       const ahora = new Date();
       const horaDecimal = ahora.getHours() + ahora.getMinutes() / 60;
-      const horaTexto = ahora.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
-      if (clockBadge) clockBadge.innerText = horaTexto;
 
       sceneBox.classList.remove('sky-sunset', 'sky-night', 'heat-warm', 'heat-stress');
 
@@ -2566,36 +2851,60 @@
         plantsWrap.classList.toggle('vigorous', Boolean(bombaActiva) && !estresTermico);
       }
 
-      if (!txtDiag || !txtDet) return;
+      let codigoDiag = 'OPTIMO';
+
       if (bombaActiva) {
-        txtDiag.innerText = '💧 Irrigación e Infiltración Activa';
-        txtDiag.style.color = 'var(--agri-blue)';
-        txtDet.innerText = `El agua percola por los horizontes del sustrato (${humSuelo.toFixed(1)}%), hidratando las raicillas de las plántulas.`;
+        codigoDiag = 'IRRIGACION_ACTIVA';
+        if (txtDiag && txtDet) {
+          txtDiag.innerText = '💧 Irrigación e Infiltración Activa';
+          txtDiag.style.color = 'var(--agri-blue)';
+          txtDet.innerText = `El agua percola por los horizontes del sustrato (${humSuelo.toFixed(1)}%), hidratando las raicillas de las plántulas.`;
+        }
       } else if (estresTermico && humSuelo < umbral) {
-        txtDiag.innerText = '🔥 Estrés Térmico y Déficit Hídrico';
-        txtDiag.style.color = 'var(--agri-red)';
-        txtDet.innerText = `Sustrato agrietado (${humSuelo.toFixed(1)}%) y calor intenso (${temp.toFixed(1)} °C). Raicillas contraídas por evapotranspiración.`;
+        codigoDiag = 'ESTRES_TERMICO_E_HIDRICO';
+        if (txtDiag && txtDet) {
+          txtDiag.innerText = '🔥 Estrés Térmico y Déficit Hídrico';
+          txtDiag.style.color = 'var(--agri-red)';
+          txtDet.innerText = `Sustrato agrietado (${humSuelo.toFixed(1)}%) y calor intenso (${temp.toFixed(1)} °C). Raicillas contraídas por evapotranspiración.`;
+        }
       } else if (estresTermico) {
-        txtDiag.innerText = '☀️ Alerta de Estrés Térmico Ambiental';
-        txtDiag.style.color = 'var(--agri-amber)';
-        txtDet.innerText = `Calor elevado (${temp.toFixed(1)} °C) marchita el follaje, mientras las raicillas conservan humedad (${humSuelo.toFixed(1)}%).`;
+        codigoDiag = 'ALERTA_TERMICA';
+        if (txtDiag && txtDet) {
+          txtDiag.innerText = '☀️ Alerta de Estrés Térmico Ambiental';
+          txtDiag.style.color = 'var(--agri-amber)';
+          txtDet.innerText = `Calor elevado (${temp.toFixed(1)} °C) marchita el follaje, mientras las raicillas conservan humedad (${humSuelo.toFixed(1)}%).`;
+        }
       } else if (deficitCritico) {
-        txtDiag.innerText = '⚠️ Déficit Hídrico y Grietas en Sustrato';
-        txtDiag.style.color = 'var(--agri-red)';
-        txtDet.innerText = `Humedad (${humSuelo.toFixed(1)}%) muy por debajo del umbral (${umbral.toFixed(1)}%). Contracción radicular; requiere riego.`;
+        codigoDiag = 'DEFICIT_HIDRICO_CRITICO';
+        if (txtDiag && txtDet) {
+          txtDiag.innerText = '⚠️ Déficit Hídrico y Grietas en Sustrato';
+          txtDiag.style.color = 'var(--agri-red)';
+          txtDet.innerText = `Humedad (${humSuelo.toFixed(1)}%) muy por debajo del umbral (${umbral.toFixed(1)}%). Contracción radicular; requiere riego.`;
+        }
       } else if (humSuelo < umbral) {
-        txtDiag.innerText = '🟡 Sustrato Ligeramente Seco';
-        txtDiag.style.color = 'var(--agri-amber)';
-        txtDet.innerText = `Pérdida de humedad superficial (${humSuelo.toFixed(1)}%) acercándose al umbral (${umbral.toFixed(1)}%).`;
+        codigoDiag = 'LIGERAMENTE_SECO';
+        if (txtDiag && txtDet) {
+          txtDiag.innerText = '🟡 Sustrato Ligeramente Seco';
+          txtDiag.style.color = 'var(--agri-amber)';
+          txtDet.innerText = `Pérdida de humedad superficial (${humSuelo.toFixed(1)}%) acercándose al umbral (${umbral.toFixed(1)}%).`;
+        }
       } else if (humSuelo > 82) {
-        txtDiag.innerText = '🔵 Saturación Alta de Sustrato';
-        txtDiag.style.color = 'var(--agri-blue)';
-        txtDet.innerText = `Poros saturados (${humSuelo.toFixed(1)}%). Monitoreando drenaje para evitar asfixia radicular.`;
+        codigoDiag = 'SATURACION_ALTA';
+        if (txtDiag && txtDet) {
+          txtDiag.innerText = '🔵 Saturación Alta de Sustrato';
+          txtDiag.style.color = 'var(--agri-blue)';
+          txtDet.innerText = `Poros saturados (${humSuelo.toFixed(1)}%). Monitoreando drenaje para evitar asfixia radicular.`;
+        }
       } else {
-        txtDiag.innerText = '✅ Salud de Suelo Excelente';
-        txtDiag.style.color = 'var(--agri-green)';
-        txtDet.innerText = `Estructura esponjosa (${humSuelo.toFixed(1)}%), actividad biológica activa y raicillas sanas en zona radicular.`;
+        codigoDiag = 'OPTIMO';
+        if (txtDiag && txtDet) {
+          txtDiag.innerText = '✅ Salud de Suelo Excelente';
+          txtDiag.style.color = 'var(--agri-green)';
+          txtDet.innerText = `Estructura esponjosa (${humSuelo.toFixed(1)}%), actividad biológica activa y raicillas sanas en zona radicular.`;
+        }
       }
+
+      return codigoDiag;
     }
 
     // =========================================================================
@@ -2802,12 +3111,6 @@
           <circle cx="${cx}" cy="38" r="6" fill="#38bdf8"/>`;
       }
 
-      const badgeHora = `
-        <g transform="translate(8, 8)">
-          <rect x="0" y="0" width="38" height="14" rx="7" fill="rgba(15, 23, 42, 0.55)"/>
-          <text x="19" y="10" text-anchor="middle" font-size="8.2" font-weight="700" fill="#f8fafc" font-family="JetBrains Mono, monospace">${cielo.horaTexto}</text>
-        </g>`;
-
       return `
         <svg viewBox="0 0 170 155" preserveAspectRatio="xMidYMid slice">
           <defs>
@@ -2822,7 +3125,6 @@
           ${elementosCielo}
           ${capaTierra}
           ${plantaYRaices}
-          ${badgeHora}
         </svg>`;
     }
 
@@ -2958,6 +3260,7 @@
     }
 
     function actualizarTarjetaFenologica(idCultivo, numEtapa, umbral = null) {
+      actualizarRelojesEscena();
       const cultInfo = CATALOGO_CULTIVOS[idCultivo] || CATALOGO_CULTIVOS[1];
       const totalEtapas = cultInfo.etapas.length;
       const etapaSafe = Math.min(Math.max(numEtapa, 1), totalEtapas);
@@ -3165,7 +3468,7 @@
       recognition.onend = () => {
         isListening = false;
         const btn = document.getElementById('btnVoiceMic');
-        if (btn) { btn.classList.remove('listening'); btn.innerText = "🎙️ Micro"; }
+        if (btn) { btn.classList.remove('listening'); btn.innerText = "🎤 Micro"; }
         
         if (vozMasterActivada) {
           setTimeout(() => { try { recognition.start(); } catch(e){} }, 1000);
@@ -3194,7 +3497,7 @@
 
     function toggleReconocimientoVozManualmente() {
       if (!vozMasterActivada) {
-        alert("Primero activa el switch '🎙️ Escuchar' en la barra superior.");
+        alert("Primero activa el switch '🎙️ Escuchar' en el bloque de herramientas.");
         return;
       }
       if (!recognition) initReconocimientoVoz();
@@ -3401,7 +3704,9 @@
             hablarRespuesta("No se puede activar el riego. Está dentro del horario de descanso programado.", true);
             return;
           }
-          enviarComando('BOMBA_100').then(ok => hablarRespuesta(ok ? 'Arduino confirmó el encendido de la bomba.' : 'No se confirmó el encendido de la bomba.', true));
+          enviarComando('BOMBA_100').then(ok => {
+            hablarRespuesta(ok ? 'Arduino confirmó el encendido de la bomba.' : 'No se confirmó el encendido de la bomba.', true);
+          });
         } else if (/apaga|apagar|desactiva|desactivar|para|parar|deten|detener|corta|cortar/.test(cmd)) {
           enviarComando('BOMBA_OFF').then(ok => hablarRespuesta(ok ? 'Arduino confirmó que la bomba está apagada.' : 'No se confirmó el apagado de la bomba.', true));
         }
@@ -3496,7 +3801,7 @@
       else if (/reporte|diagnostico|recomendacion|ia/.test(cmd)) { generarRecomendacionIA(); }
       else if (/bluetooth|conectar|vincular/.test(cmd)) { cambiarPestanaConexion('BLE'); conectarBLE(); }
       else if (/nube|wifi|internet/.test(cmd)) { cambiarPestanaConexion('CLOUD'); }
-      else if (/exportar|descargar|csv|datos/.test(cmd)) { exportarCSV(); }
+      else if (/exportar|descargar|csv|datos/.test(cmd)) { exportarCSVGeneral(); }
       else if (/pines|hardware|board/.test(cmd)) { abrirModal('modalPines'); hablarRespuesta("Abriendo monitor gráfico de pines.", true); }
       else if (/cerrar|ocultar|ventanas|modal/.test(cmd)) { cerrarModales(); }
     }
@@ -3678,7 +3983,11 @@
 
     function recibirRespuestaArduino(event) {
       const respuesta = new TextDecoder('utf-8').decode(event.target.value).trim();
-      if (!respuesta || respuesta === 'LISTO') return;
+      procesarTextoRespuestaArduino(respuesta);
+    }
+
+    function procesarTextoRespuestaArduino(respuesta) {
+      if (!respuesta || respuesta === 'LISTO' || respuesta === 'PROCESANDO...') return;
       const esError = respuesta.startsWith('ERROR:');
       const esPendiente = respuesta === 'OK:ETAPA_PENDIENTE'
         || respuesta.startsWith('OK:ETAPA_PENDIENTE:')
@@ -3838,14 +4147,18 @@
     }
 
     function inicializarTema() {
-      const temaGuardado = localStorage.getItem('theme');
-      if (temaGuardado) { aplicarTema(temaGuardado); } 
-      else {
-        const prefiereOscuro = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        aplicarTema(prefiereOscuro ? 'dark' : 'light');
+      const temaGuardado = localStorage.getItem('theme') || 'dark';
+      aplicarTema(temaGuardado);
+
+      const savedCity = localStorage.getItem('riegoWeatherCity');
+      if (savedCity && document.getElementById('weatherCityInput')) {
+        document.getElementById('weatherCityInput').value = savedCity;
+      }
+      const savedKey = localStorage.getItem('riegoWeatherApiKey');
+      if (savedKey && document.getElementById('weatherApiKeyInput')) {
+        document.getElementById('weatherApiKeyInput').value = savedKey;
       }
 
-      // Carga automática de la URL guardada en localStorage y reconexión 24/7
       const urlGuardada = localStorage.getItem('riegoFirebaseUrl');
       if (urlGuardada && document.getElementById('inputFirebaseUrl')) {
         document.getElementById('inputFirebaseUrl').value = urlGuardada;
@@ -3870,328 +4183,269 @@
       document.documentElement.setAttribute('data-theme', tema);
       localStorage.setItem('theme', tema);
       const btn = document.getElementById('btnThemeToggle');
-      if (btn) btn.innerText = tema === 'dark' ? '🌙' : '☀️';
-      actualizarEstiloGrafico(tema);
+      if (btn) btn.innerText = tema === 'dark' ? '☀️' : '🌙';
+      actualizarColoresGraficos(tema);
     }
 
     function alternarTemaManual() {
-      const temaActual = document.documentElement.getAttribute('data-theme') || 'light';
-      aplicarTema(temaActual === 'dark' ? 'light' : 'dark');
+      const actual = document.documentElement.getAttribute('data-theme');
+      aplicarTema(actual === 'dark' ? 'light' : 'dark');
     }
 
-    function abrirModal(id) { document.getElementById(id).style.display = 'flex'; }
-    function cerrarModales() { document.querySelectorAll('.modal-overlay').forEach(m => m.style.display = 'none'); }
-
-    function actualizarEtiquetasPersonalizadas() {
-      const min = document.getElementById('sliderMin').value;
-      const max = document.getElementById('sliderMax').value;
-      document.getElementById('lblMinVal').innerText = min + '%';
-      document.getElementById('lblMaxVal').innerText = max + '%';
-    }
-
-    async function actualizarSlidersPersonalizados() {
-      actualizarEtiquetasPersonalizadas();
-      const min = Number(document.getElementById('sliderMin').value);
-      const max = Number(document.getElementById('sliderMax').value);
-      if (min >= max || min < 10 || max > 95) {
-        registrarLog(`⚠️ Rango personalizado inválido (Mín ${min}% debe ser menor que Máx ${max}%).`, 'warn');
-        return false;
+    function actualizarColoresGraficos(tema) {
+      const isDark = tema === 'dark';
+      const gridColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(15, 23, 42, 0.08)';
+      const textColor = isDark ? '#94a3b8' : '#475569';
+      if (lineChart) {
+        lineChart.options.scales.y.grid.color = gridColor;
+        lineChart.options.scales.y.ticks.color = textColor;
+        lineChart.options.scales.x.ticks.color = textColor;
+        lineChart.update();
       }
-      const ok = await enviarComando(`SET_HUM:${min},${max}`);
-      if (ok && !cambioEtapaPendienteEnArduino) {
-        estadoHardwareConfirmado.idCultivo = 5;
-        estadoHardwareConfirmado.numEtapa = 1;
-        actualizarTarjetaFenologica(5, 1, min);
-      } else if (!ok) {
-        restaurarControlesAEstadoConfirmado();
-      }
-      return ok;
-    }
-
-    async function actualizarTarifasArduino() {
-      const agua = parseFloat(document.getElementById('inputTarifaAgua').value);
-      const elec = parseFloat(document.getElementById('inputTarifaElec').value);
-      if (Number.isFinite(agua) && agua >= 0 && Number.isFinite(elec) && elec >= 0) {
-        await enviarComando(`SET_TARIFAS:${agua.toFixed(2)},${elec.toFixed(2)}`);
+      if (financialChart) {
+        financialChart.options.scales.y.grid.color = gridColor;
+        financialChart.options.scales.y.ticks.color = textColor;
+        financialChart.options.scales.x.ticks.color = textColor;
+        financialChart.update();
       }
     }
 
-    function solicitarPermisoNotificaciones() {
-      if (!("Notification" in window)) return;
-      Notification.requestPermission().then(permission => {
-        if (permission === "granted") {
-          alertasActivas = true;
-          const btn = document.getElementById('btnAlerts');
-          btn.innerText = "🔔 Alertas ON";
-          btn.classList.add('active-alert');
-          registrarLog('🔔 Notificaciones push activadas.', 'success');
-        }
-      });
-    }
-
-    function enviarNotificacionPush(titulo, cuerpo) {
-      if (!alertasActivas || !("Notification" in window) || Notification.permission !== "granted") return;
-      const ahora = Date.now();
-      const clave = `${titulo}|${cuerpo}`;
-      const ultimoClave = ultimaAlertaPorClave[clave] || 0;
-      if (ahora - ultimaAlertaTime > 15000 && ahora - ultimoClave > 180000) {
-        new Notification(titulo, { body: cuerpo });
-        ultimaAlertaTime = ahora;
-        ultimaAlertaPorClave[clave] = ahora;
-      }
-    }
-
-    function gestionarEstadoNotificacionClima(llueveAhora, probMaxima3h, precipMax3h) {
-      if (!ultimaConsultaClimaExitosa) return;
-      if (llueveAhora) {
-        enviarNotificacionPush("🌧️ Lluvia Activa Detectada", `Precipitación actual en ${ciudadClimaActual || 'tu zona'} (${precipitacionActualMm.toFixed(1)} mm/h). Bloqueo preventivo enviado al Arduino.`);
-      } else if (pronosticoLluviaDisponible && probMaxima3h >= 60) {
-        enviarNotificacionPush("🌦️ Alta Probabilidad de Lluvia (3h)", `${probMaxima3h}% de probabilidad (${precipMax3h.toFixed(1)} mm/3h) en ${ciudadClimaActual || 'tu zona'}. Riego bloqueado preventivamente.`);
-      } else if (pronosticoLluviaDisponible && probMaxima3h >= 40) {
-        enviarNotificacionPush("⛅ Posible Lluvia Próximas 3 Horas", `${probMaxima3h}% de probabilidad en ${ciudadClimaActual || 'tu zona'}. Sin bloqueo automático (<60%).`);
-      }
-    }
-
-    function actualizarPanelEstadoClima() {
+    function actualizarEstadoPanelClima() {
       const box = document.getElementById('weatherStatusBox');
-      const lblDesc = document.getElementById('lblWeatherDesc');
       const lblUpdated = document.getElementById('lblWeatherUpdated');
-      const lblProb = document.getElementById('lblRainProb');
       const lblAck = document.getElementById('lblWeatherArduinoAck');
-      if (!box || !lblDesc || !lblUpdated || !lblProb || !lblAck) return;
-
-      lblDesc.innerText = resumenClimaActualTexto;
-      lblProb.innerText = resumenPronosticoTexto;
+      if (!box || !lblUpdated || !lblAck) return;
 
       const ahora = Date.now();
-      const tieneTimestamp = Number.isFinite(ultimaActualizacionClimaTs) && ultimaActualizacionClimaTs > 0;
-      const edadMs = tieneTimestamp ? Math.max(0, ahora - ultimaActualizacionClimaTs) : Infinity;
-      const estaDesactualizado = !ultimaConsultaClimaExitosa || edadMs > UMBRAL_CLIMA_DESACTUALIZADO_MS;
+      const tieneDatoPrevio = Number.isFinite(ultimaActualizacionClimaTs) && ultimaActualizacionClimaTs > 0;
+      const diffMs = tieneDatoPrevio ? Math.max(0, ahora - ultimaActualizacionClimaTs) : Infinity;
+      const climaFresco = tieneDatoPrevio && diffMs <= UMBRAL_CLIMA_DESACTUALIZADO_MS;
 
-      if (tieneTimestamp) {
-        const horaFmt = new Date(ultimaActualizacionClimaTs).toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
-        const minsAtras = Math.floor(edadMs / 60000);
-        if (edadMs > UMBRAL_CLIMA_DESACTUALIZADO_MS) {
-          lblUpdated.innerText = `⚠️ Desactualizado (${horaFmt}, hace ${minsAtras} min)`;
-          lblUpdated.style.color = 'var(--agri-amber)';
-          box.classList.add('stale-weather');
-        } else {
-          lblUpdated.innerText = `🕒 ${horaFmt} (${minsAtras === 0 ? 'ahora' : `hace ${minsAtras}m`})`;
-          lblUpdated.style.color = 'var(--agri-green)';
-          box.classList.remove('stale-weather');
-        }
-      } else {
+      if (!tieneDatoPrevio) {
+        box.classList.remove('stale-weather');
         lblUpdated.innerText = '🕒 Sin consulta';
         lblUpdated.style.color = 'var(--text-muted)';
-        box.classList.remove('stale-weather');
+      } else {
+        const horaStr = new Date(ultimaActualizacionClimaTs).toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
+        const mins = Math.floor(diffMs / 60000);
+        if (climaFresco) {
+          box.classList.remove('stale-weather');
+          lblUpdated.innerText = `🕒 ${horaStr} (hace ${mins}m)`;
+          lblUpdated.style.color = 'var(--agri-green)';
+        } else {
+          box.classList.add('stale-weather');
+          lblUpdated.innerText = `⚠️ Desactualizado (${horaStr} · ${mins}m)`;
+          lblUpdated.style.color = 'var(--agri-amber)';
+        }
       }
 
-      if (ultimoBloqueoClimaConfirmadoArduino === true) {
-        lblAck.innerText = estaDesactualizado ? 'ACTIVO (⚠️ Clima >30 min sin refrescar)' : 'ACTIVO (Confirmado por Arduino)';
-        lblAck.style.color = estaDesactualizado ? 'var(--agri-amber)' : 'var(--agri-blue)';
-      } else if (ultimoBloqueoClimaConfirmadoArduino === false) {
-        lblAck.innerText = 'DESPEJADO (Confirmado por Arduino)';
-        lblAck.style.color = 'var(--agri-green)';
-      } else {
-        lblAck.innerText = 'Sin confirmación';
+      if (ultimoBloqueoClimaConfirmadoArduino === null) {
+        lblAck.innerText = 'Sin envío meteorológico';
         lblAck.style.color = 'var(--text-sub)';
+      } else if (ultimoBloqueoClimaConfirmadoArduino === true) {
+        lblAck.innerText = 'ACTIVO en Arduino (Lluvia)';
+        lblAck.style.color = 'var(--agri-amber)';
+      } else {
+        lblAck.innerText = 'DESPEJADO en Arduino';
+        lblAck.style.color = 'var(--agri-green)';
       }
     }
 
     async function consultarClimaAPI() {
-      const city = document.getElementById('weatherCityInput').value.trim();
-      const apiKey = document.getElementById('weatherApiKeyInput').value.trim();
-      const lblDesc = document.getElementById('lblWeatherDesc');
-      const lblProb = document.getElementById('lblRainProb');
+      const ciudadInput = document.getElementById('weatherCityInput').value.trim();
+      const apiKeyInput = document.getElementById('weatherApiKeyInput').value.trim();
 
-      if (!city || !apiKey) {
-        ultimaConsultaClimaExitosa = false;
-        resumenClimaActualTexto = 'Falta ciudad o API Key';
-        resumenPronosticoTexto = 'No consultado';
-        actualizarPanelEstadoClima();
-        alert('Ingresa la ciudad y tu API Key válida de OpenWeather.');
+      if (!ciudadInput || !apiKeyInput) {
+        registrarLog('🌤️ Consulta climática cancelada: ingresa ciudad y API Key de OpenWeather.', 'warn');
+        alert("Por favor, ingresa la ciudad y tu API Key de OpenWeather.");
         return;
       }
 
-      lblDesc.innerText = 'Consultando API...';
-      lblProb.innerText = 'Evaluando pronóstico 3h...';
+      localStorage.setItem('riegoWeatherCity', ciudadInput);
+      localStorage.setItem('riegoWeatherApiKey', apiKeyInput);
+      ciudadClimaActual = ciudadInput;
+
+      document.getElementById('lblWeatherDesc').innerText = "Consultando...";
+      document.getElementById('lblRainProb').innerText = "Evaluando...";
+      registrarLog(`🌤️ Consultando OpenWeather (actual + pronóstico 3h) para "${ciudadInput}"...`, 'info');
 
       try {
-        const currentUrl = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${encodeURIComponent(apiKey)}&units=metric&lang=es`;
-        const forecastUrl = `https://api.openweathermap.org/data/2.5/forecast?q=${encodeURIComponent(city)}&appid=${encodeURIComponent(apiKey)}&units=metric&lang=es&cnt=2`;
+        const qEncoded = encodeURIComponent(ciudadInput);
+        const keyEncoded = encodeURIComponent(apiKeyInput);
+        const currentUrl = `https://api.openweathermap.org/data/2.5/weather?q=${qEncoded}&appid=${keyEncoded}&units=metric&lang=es`;
+        const forecastUrl = `https://api.openweathermap.org/data/2.5/forecast?q=${qEncoded}&appid=${keyEncoded}&units=metric&lang=es&cnt=2`;
 
-        const [resCurrent, resForecast] = await Promise.all([
-          fetch(currentUrl),
-          fetch(forecastUrl).catch(() => null)
-        ]);
+        const resCurrent = await fetch(currentUrl);
+        let dataCurrent = null;
+        try { dataCurrent = await resCurrent.json(); } catch (e) { dataCurrent = null; }
 
-        const data = await resCurrent.json();
-        if (!resCurrent.ok || String(data.cod) !== '200') {
-          throw new Error(data.message || `Error HTTP ${resCurrent.status}`);
+        if (!resCurrent.ok || !dataCurrent || Number(dataCurrent.cod) !== 200) {
+          const detalleApi = (dataCurrent && dataCurrent.message) ? ` (${dataCurrent.message})` : ` (HTTP ${resCurrent.status})`;
+          throw new Error(`No se pudo obtener el clima actual${detalleApi}`);
         }
 
-        const desc = data.weather?.[0]?.description || 'Despejado';
-        const mainWeather = (data.weather?.[0]?.main || '').toLowerCase();
-        const weatherId = Number(data.weather?.[0]?.id || 800);
-        const temp = Number(data.main?.temp);
-        const rain1h = Number(data.rain?.['1h'] || data.rain?.['3h'] || 0);
-        const snow1h = Number(data.snow?.['1h'] || data.snow?.['3h'] || 0);
+        const desc = (dataCurrent.weather && dataCurrent.weather[0] && dataCurrent.weather[0].description) ? dataCurrent.weather[0].description : 'Despejado';
+        const temp = (dataCurrent.main && Number.isFinite(dataCurrent.main.temp)) ? dataCurrent.main.temp : NaN;
+        const humAireApi = (dataCurrent.main && Number.isFinite(dataCurrent.main.humidity)) ? dataCurrent.main.humidity : NaN;
+        const rain1h = (dataCurrent.rain && Number.isFinite(dataCurrent.rain['1h'])) ? dataCurrent.rain['1h'] : 0;
+        const rain3hCurrent = (dataCurrent.rain && Number.isFinite(dataCurrent.rain['3h'])) ? dataCurrent.rain['3h'] : 0;
+        const weatherId = (dataCurrent.weather && dataCurrent.weather[0] && Number.isFinite(dataCurrent.weather[0].id)) ? dataCurrent.weather[0].id : 800;
 
-        const llueveAhora =
-          (weatherId >= 200 && weatherId < 700) ||
-          mainWeather.includes('rain') ||
-          mainWeather.includes('drizzle') ||
-          mainWeather.includes('thunderstorm') ||
-          rain1h > 0 ||
-          snow1h > 0;
+        precipitacionActualMm = Math.max(rain1h, rain3hCurrent);
+        const lluviaEnCurso = precipitacionActualMm > 0 || (weatherId >= 200 && weatherId < 600);
 
-        let probMaxima3h = 0;
-        let precipMax3h = 0;
+        let popPct = null;
+        let rain3hForecast = 0;
         let forecastOk = false;
 
-        if (resForecast && resForecast.ok) {
-          const forecastData = await resForecast.json();
-          if (Array.isArray(forecastData.list) && forecastData.list.length > 0) {
+        try {
+          const resForecast = await fetch(forecastUrl);
+          const dataForecast = await resForecast.json();
+          if (resForecast.ok && dataForecast && String(dataForecast.cod) === '200' && Array.isArray(dataForecast.list) && dataForecast.list.length > 0) {
             forecastOk = true;
-            const proximoBloque = forecastData.list[0];
-            const popVal = Number(proximoBloque.pop ?? 0);
-            probMaxima3h = Math.round(Math.min(Math.max(popVal * 100, 0), 100));
-            precipMax3h = Number(proximoBloque.rain?.['3h'] || proximoBloque.snow?.['3h'] || 0);
+            const slotProximo = dataForecast.list[0];
+            if (Number.isFinite(slotProximo.pop)) {
+              popPct = Math.round(Math.min(1, Math.max(0, slotProximo.pop)) * 100);
+            }
+            if (slotProximo.rain && Number.isFinite(slotProximo.rain['3h'])) {
+              rain3hForecast = slotProximo.rain['3h'];
+            }
           }
+        } catch (errForecast) {
+          forecastOk = false;
         }
 
-        ciudadClimaActual = data.name || city;
-        precipitacionActualMm = rain1h + snow1h;
-        probabilidadLluviaClima = probMaxima3h;
-        precipitacionPronosticadaMm = precipMax3h;
-        pronosticoLluviaDisponible = forecastOk;
+        pronosticoLluviaDisponible = forecastOk && popPct !== null;
+        precipitacionPronosticadaMm = rain3hForecast;
+        probabilidadLluviaClima = pronosticoLluviaDisponible ? popPct : (lluviaEnCurso ? 100 : 0);
+
         ultimaActualizacionClimaTs = Date.now();
         ultimaConsultaClimaExitosa = true;
 
-        const tempFmt = Number.isFinite(temp) ? `${temp.toFixed(1)}°C` : '--°C';
-        const mmActualFmt = precipitacionActualMm > 0 ? ` · ${precipitacionActualMm.toFixed(1)} mm/h` : '';
-        resumenClimaActualTexto = `${ciudadClimaActual}: ${desc} (${tempFmt}${mmActualFmt})`;
+        const descCap = desc.charAt(0).toUpperCase() + desc.slice(1);
+        const tempStr = Number.isFinite(temp) ? `${temp.toFixed(1)}°C` : '--°C';
+        const humStr = Number.isFinite(humAireApi) ? ` · HR ${humAireApi}%` : '';
+        resumenClimaActualTexto = `${descCap} (${tempStr}${humStr})`;
+        document.getElementById('lblWeatherDesc').innerText = resumenClimaActualTexto;
 
-        if (forecastOk) {
-          const mm3hFmt = precipMax3h > 0 ? ` (${precipMax3h.toFixed(1)} mm/3h)` : '';
-          resumenPronosticoTexto = `${probMaxima3h}% prob. lluvia en 3h${mm3hFmt}`;
+        if (pronosticoLluviaDisponible) {
+          const mmTxt = precipitacionPronosticadaMm > 0 ? ` · ${precipitacionPronosticadaMm.toFixed(1)} mm` : '';
+          resumenPronosticicoTexto = `${probabilidadLluviaClima}% prob. lluvia${mmTxt}`;
+        } else if (lluviaEnCurso) {
+          resumenPronosticicoTexto = `Lluvia activa (${precipitacionActualMm.toFixed(1)} mm) · Sin pronóstico 3h`;
         } else {
-          resumenPronosticoTexto = llueveAhora
-            ? 'Lluvia activa ahora (pronóstico 3h no disponible)'
-            : 'No disponible (sin lluvia actual)';
+          resumenPronosticicoTexto = 'Pronóstico 3h no disponible (sin lluvia actual)';
         }
+        document.getElementById('lblRainProb').innerText = resumenPronosticicoTexto;
 
-        const activarBloqueoClima = llueveAhora || (forecastOk && probMaxima3h >= 60);
-        const comandoClima = activarBloqueoClima ? 'CLIMA_LLUVIA_ON' : 'CLIMA_LLUVIA_OFF';
-        const ackOk = await enviarComando(comandoClima);
+        const debeBloquearPorClima = lluviaEnCurso || (pronosticoLluviaDisponible && probabilidadLluviaClima > 60);
+        const comandoClima = debeBloquearPorClima ? 'CLIMA_LLUVIA_ON' : 'CLIMA_LLUVIA_OFF';
+        const enlaceArduinoActivo = Boolean((comandoCharacteristic && bluetoothDevice && bluetoothDevice.gatt && bluetoothDevice.gatt.connected) || (canalActivoTipo === 'CLOUD' && firebaseUrlActiva));
 
-        if (ackOk) {
-          ultimoBloqueoClimaConfirmadoArduino = activarBloqueoClima;
+        registrarLog(`🌤️ Clima ${ciudadInput}: ${resumenClimaActualTexto} | ${resumenPronosticicoTexto}.`, 'info');
+
+        if (enlaceArduinoActivo) {
+          const okCmd = await enviarComando(comandoClima);
+          if (okCmd) {
+            ultimoBloqueoClimaConfirmadoArduino = debeBloquearPorClima;
+            if (debeBloquearPorClima) {
+              registrarLog(`🌧️ Bloqueo meteorológico CONFIRMADO en Arduino (${probabilidadLluviaClima}% prob. / ${precipitacionActualMm.toFixed(1)} mm).`, 'warn');
+              hablarRespuesta(`Alerta meteorológica en ${ciudadInput}. ${resumenPronosticicoTexto}. Riego automático bloqueado en el controlador.`);
+            } else {
+              registrarLog(`☀️ Estado despejado CONFIRMADO en Arduino (${resumenPronosticicoTexto}).`, 'success');
+            }
+          } else {
+            registrarLog(`⚠️ OpenWeather OK, pero Arduino no confirmó ${comandoClima}. Se conserva el estado previo del controlador.`, 'warn');
+          }
         } else {
-          registrarLog(`⚠️ No se recibió confirmación ACK del Arduino para ${comandoClima}.`, 'warn');
+          registrarLog(`ℹ️ Clima actualizado (${resumenPronosticicoTexto}), pero sin enlace activo para sincronizar con Arduino.`, 'warn');
         }
 
-        actualizarPanelEstadoClima();
-        gestionarEstadoNotificacionClima(llueveAhora, probMaxima3h, precipMax3h);
-
-        registrarLog(
-          `🌤️ Clima (${ciudadClimaActual}): ${desc} (${tempFmt}) | Pronóstico 3h: ${forecastOk ? probMaxima3h + '%' : 'N/D'} | Comando: ${comandoClima} (${ackOk ? 'ACK OK' : 'SIN ACK'}).`,
-          activarBloqueoClima ? 'warn' : 'info'
-        );
-
-        if (activarBloqueoClima) {
-          const motivoTxt = llueveAhora
-            ? `lluvia actual (${desc})`
-            : `${probMaxima3h}% de probabilidad de lluvia en las próximas 3 horas`;
-          hablarRespuesta(`Alerta meteorológica en ${ciudadClimaActual}: se detectó ${motivoTxt}. Riego bloqueado preventivamente.`);
-        }
+        actualizarEstadoPanelClima();
       } catch (e) {
         ultimaConsultaClimaExitosa = false;
-        resumenClimaActualTexto = 'Error de consulta';
-        resumenPronosticoTexto = e.message || 'Sin respuesta de API';
-        actualizarPanelEstadoClima();
-        registrarLog(`❌ Error consultando OpenWeather: ${e.message || e}`, 'danger');
+        const msgError = e && e.message ? e.message : 'Error de red o API Key inválida';
+        document.getElementById('lblWeatherDesc').innerText = 'Error en consulta';
+        document.getElementById('lblRainProb').innerText = 'Sin actualización';
+        actualizarEstadoPanelClima();
+        registrarLog(`❌ Error al consultar OpenWeather: ${msgError}. No se modificó el bloqueo en Arduino.`, 'danger');
       }
     }
 
-    function generarRecomendacionIA() {
-      const humSuelo = parseFloat(document.getElementById('valSueloTxt').innerText) || 0;
-      const temp = parseFloat(document.getElementById('valTempTxt').innerText) || 0;
-      const humAire = parseFloat(document.getElementById('valHumAireTxt').innerText) || 0;
-      const pctTanque = parseFloat(document.getElementById('valTanqueTxt').innerText) || 0;
-      const diagSustrato = document.getElementById('txtDiagnosticoSustrato').innerText;
-
-      let sugerencia = `Reporte técnico. ${diagSustrato}. Humedad del suelo al ${humSuelo} por ciento, temperatura de ${temp} grados y humedad ambiental del ${humAire} por ciento. `;
-
-      if (pctTanque <= 15) sugerencia += `Alerta crítica: El nivel del tanque está al ${pctTanque} por ciento, la bomba está bloqueada por protección. `;
-      else if (humSuelo < 35) sugerencia += `Sugerencia: Sustrato con déficit hídrico. Se recomienda pulso de riego o modo automático activo. `;
-      else if (temp > 30 && humAire < 40) sugerencia += `Sugerencia: Alta evapotranspiración detectada. Se aconseja aplicar acolchado orgánico o riego en horas frescas. `;
-      else sugerencia += `Todos los parámetros microclimáticos y fenológicos están en rango óptimo. `;
-
-      document.getElementById('txtIASuggestion').innerText = "🤖 " + sugerencia;
-      registrarLog(`🤖 IA Reporte: ${sugerencia}`, 'info');
-      hablarRespuesta(sugerencia, true);
-    }
-
     function guardarFertirriego() {
-      const fertilizante = document.getElementById('selectFertilante').value;
-      const dias = parseInt(document.getElementById('inputFertInterval').value) || 7;
-      const prox = new Date();
-      prox.setDate(prox.getDate() + dias);
-      proximoFertirriegoFecha = prox.toLocaleDateString();
+      const fert = document.getElementById('selectFertilante').value;
+      const dias = parseInt(document.getElementById('inputFertInterval').value, 10) || 7;
+      const hoy = new Date();
+      hoy.setDate(hoy.getDate() + dias);
+      proximoFertirriegoFecha = hoy.toLocaleDateString();
 
       fertirriegoActivo = true;
-      localStorage.setItem('fertirriegoConfig', JSON.stringify({ fertilizante, dias, proximo: proximoFertirriegoFecha, activo: true }));
-      actualizarBotonFertirriego();
-      registrarLog(`🧪 Fertirriego agendado: ${fertilizante} cada ${dias} días.`, 'success');
+      localStorage.setItem('riegoFertirriego', JSON.stringify({ fert, dias, fecha: proximoFertirriegoFecha, activo: fertirriegoActivo }));
+      actualizarInterfazFertirriego();
+      registrarLog(`🧪 Fertirriego (${fert}) agendado cada ${dias} días. Próxima aplicación: ${proximoFertirriegoFecha}.`, 'success');
     }
 
     function toggleFertirriegoState() {
       fertirriegoActivo = !fertirriegoActivo;
-      let saved = JSON.parse(localStorage.getItem('fertirriegoConfig') || '{}');
-      saved.activo = fertirriegoActivo;
-      localStorage.setItem('fertirriegoConfig', JSON.stringify(saved));
-      actualizarBotonFertirriego();
-      registrarLog(`🧪 Fertirriego ${fertirriegoActivo ? 'ACTIVADO' : 'DESACTIVADO'}.`, fertirriegoActivo ? 'success' : 'warn');
-      hablarRespuesta(fertirriegoActivo ? "Fertirriego activado." : "Fertirriego desactivado.");
+      const dataStr = localStorage.getItem('riegoFertirriego');
+      if (dataStr) {
+        const data = JSON.parse(dataStr);
+        data.activo = fertirriegoActivo;
+        localStorage.setItem('riegoFertirriego', JSON.stringify(data));
+      } else if (fertirriegoActivo) {
+        guardarFertirriego();
+        return;
+      }
+      actualizarInterfazFertirriego();
+      registrarLog(`🧪 Fertirriego: ${fertirriegoActivo ? 'ACTIVADO' : 'DESACTIVADO'}.`, fertirriegoActivo ? 'success' : 'warn');
+      hablarRespuesta(`Fertirriego ${fertirriegoActivo ? 'activado' : 'desactivado'}.`, true);
     }
 
-    function actualizarBotonFertirriego() {
+    function actualizarInterfazFertirriego() {
       const btn = document.getElementById('btnFertToggle');
       const lbl = document.getElementById('lblFertStatus');
+      if (!btn || !lbl) return;
+
       if (fertirriegoActivo) {
         btn.className = "btn-flat btn-toggle-active";
         btn.innerText = "🟢 Fert. ON";
-        lbl.innerHTML = `Próximo Fertirriego: <b>${proximoFertirriegoFecha || 'Agendado'}</b>`;
+        const dataStr = localStorage.getItem('riegoFertirriego');
+        const fertName = dataStr ? JSON.parse(dataStr).fert : document.getElementById('selectFertilante').value;
+        lbl.innerHTML = `Próximo Fertirriego: <b style="color:var(--agri-green);">${proximoFertirriegoFecha || 'Hoy'} (${fertName})</b>`;
       } else {
         btn.className = "btn-flat btn-toggle-inactive";
         btn.innerText = "🔴 Fert. OFF";
-        lbl.innerHTML = `Próximo Fertirriego: <b>Desactivado</b>`;
+        lbl.innerHTML = `Próximo Fertirriego: <b style="color:var(--agri-red);">Desactivado</b>`;
       }
     }
 
     function guardarHorarioBloqueo() {
-      const inicio = document.getElementById('timeBlockStart').value;
-      const fin = document.getElementById('timeBlockEnd').value;
-      horarioBloqueo = { inicio, fin };
+      horarioBloqueo.inicio = document.getElementById('timeBlockStart').value;
+      horarioBloqueo.fin = document.getElementById('timeBlockEnd').value;
       horarioBloqueoActivo = true;
-      localStorage.setItem('horarioBloqueoConfig', JSON.stringify({ inicio, fin, activo: true }));
-      actualizarBotonHorarioBloqueo();
-      registrarLog(`🔒 Horario de descanso estructurado: ${inicio} a ${fin}.`, 'info');
+      localStorage.setItem('riegoBloqueo', JSON.stringify({ ...horarioBloqueo, activo: horarioBloqueoActivo }));
+      actualizarInterfazBloqueo();
+      registrarLog(`🔒 Horario de descanso activado de ${horarioBloqueo.inicio} a ${horarioBloqueo.fin}.`, 'info');
     }
 
     function toggleHorarioBloqueoState() {
       horarioBloqueoActivo = !horarioBloqueoActivo;
-      let saved = JSON.parse(localStorage.getItem('horarioBloqueoConfig') || '{}');
-      saved.activo = horarioBloqueoActivo;
-      localStorage.setItem('horarioBloqueoConfig', JSON.stringify(saved));
-      actualizarBotonHorarioBloqueo();
-      registrarLog(`🔒 Horario de descanso ${horarioBloqueoActivo ? 'ACTIVADO' : 'DESACTIVADO'}.`, horarioBloqueoActivo ? 'success' : 'warn');
-      hablarRespuesta(horarioBloqueoActivo ? "Horario de descanso activado." : "Horario de descanso desactivado.");
+      const dataStr = localStorage.getItem('riegoBloqueo');
+      if (dataStr) {
+        const data = JSON.parse(dataStr);
+        data.activo = horarioBloqueoActivo;
+        localStorage.setItem('riegoBloqueo', JSON.stringify(data));
+      } else {
+        localStorage.setItem('riegoBloqueo', JSON.stringify({ ...horarioBloqueo, activo: horarioBloqueoActivo }));
+      }
+      actualizarInterfazBloqueo();
+      registrarLog(`🔒 Horario de descanso nocturno: ${horarioBloqueoActivo ? 'ACTIVADO' : 'DESACTIVADO'}.`, horarioBloqueoActivo ? 'info' : 'warn');
+      hablarRespuesta(`Horario de descanso ${horarioBloqueoActivo ? 'activado' : 'desactivado'}.`, true);
     }
 
-    function actualizarBotonHorarioBloqueo() {
+    function actualizarInterfazBloqueo() {
       const btn = document.getElementById('btnBlockToggle');
+      if (!btn) return;
       if (horarioBloqueoActivo) {
         btn.className = "btn-flat btn-toggle-active";
         btn.innerText = "🟢 Descanso ON";
@@ -4202,115 +4456,522 @@
     }
 
     function verificarBloqueoHoraActual() {
-      if (!horarioBloqueoActivo || !horarioBloqueo.inicio || !horarioBloqueo.fin) return false;
+      if (!horarioBloqueoActivo) return false;
       const ahora = new Date();
       const minsActual = ahora.getHours() * 60 + ahora.getMinutes();
-      const [hI, mI] = horarioBloqueo.inicio.split(':').map(Number);
-      const [hF, mF] = horarioBloqueo.fin.split(':').map(Number);
-      const minsInicio = hI * 60 + mI;
-      const minsFin = hF * 60 + mF;
 
-      if (minsInicio > minsFin) return (minsActual >= minsInicio || minsActual < minsFin);
-      else return (minsActual >= minsInicio && minsActual < minsFin);
+      const [hIni, mIni] = horarioBloqueo.inicio.split(':').map(Number);
+      const [hFin, mFin] = horarioBloqueo.fin.split(':').map(Number);
+      const minsIni = hIni * 60 + mIni;
+      const minsFin = hFin * 60 + mFin;
+
+      if (minsIni <= minsFin) {
+        return minsActual >= minsIni && minsActual <= minsFin;
+      } else {
+        return minsActual >= minsIni || minsActual <= minsFin;
+      }
     }
 
-    function controlarBomba(cmd) {
-      if (cmd !== 'BOMBA_OFF' && verificarBloqueoHoraActual()) {
-        registrarLog(`🔒 Riego bloqueado: Dentro de horario de descanso.`, 'warn');
-        hablarRespuesta("Riego bloqueado por horario de descanso.");
+    function inicializarAgendadoresGuardados() {
+      const fertData = localStorage.getItem('riegoFertirriego');
+      if (fertData) {
+        const parsed = JSON.parse(fertData);
+        document.getElementById('selectFertilante').value = parsed.fert || 'Humus Líquido';
+        document.getElementById('inputFertInterval').value = parsed.dias || 7;
+        proximoFertirriegoFecha = parsed.fecha;
+        fertirriegoActivo = parsed.activo !== undefined ? parsed.activo : false;
+      }
+      actualizarInterfazFertirriego();
+
+      const blockData = localStorage.getItem('riegoBloqueo');
+      if (blockData) {
+        const parsed = JSON.parse(blockData);
+        horarioBloqueo.inicio = parsed.inicio || '22:00';
+        horarioBloqueo.fin = parsed.fin || '06:00';
+        horarioBloqueoActivo = parsed.activo !== undefined ? parsed.activo : false;
+        document.getElementById('timeBlockStart').value = horarioBloqueo.inicio;
+        document.getElementById('timeBlockEnd').value = horarioBloqueo.fin;
+      }
+      actualizarInterfazBloqueo();
+    }
+
+    function solicitarPermisoNotificaciones() {
+      if (!("Notification" in window)) {
+        alert("Tu navegador no soporta notificaciones nativas.");
         return;
       }
-      enviarComando(cmd).then(ok => {
-        if (!ok) return;
-        const encendido = cmd !== 'BOMBA_OFF';
-        estadoHardwareConfirmado.bombaActiva = encendido;
-        const elBomba = document.getElementById('txtEstadoBomba');
-        if (elBomba) {
-          elBomba.innerText = encendido ? 'ON (100%)' : 'OFF';
-          elBomba.style.color = encendido ? 'var(--agri-green)' : 'var(--agri-red)';
-        }
-      });
-    }
-
-    function calcularCropScore(humSuelo, temp, humAire, pctTanque, fuga, umbral) {
-      let score = 100;
-      if (humSuelo < umbral) score -= Math.min(35, (umbral - humSuelo) * 1.5);
-      else if (humSuelo > 85) score -= (humSuelo - 85) * 1.5;
-
-      if (temp > 30) score -= (temp - 30) * 3;
-      else if (temp < 10) score -= (10 - temp) * 3;
-
-      if (humAire < 30 || humAire > 92) score -= 12;
-      if (pctTanque <= 15) score -= 25;
-      if (fuga) score -= 50;
-
-      score = Math.max(0, Math.min(100, Math.round(score)));
-      const scoreCircle = document.getElementById('scoreCircle');
-      const txtVal = document.getElementById('txtScoreVal');
-      const txtDesc = document.getElementById('txtScoreDesc');
-
-      let color = 'var(--agri-green)';
-      let desc = 'Confort Óptimo';
-      if (score < 50) { color = 'var(--agri-red)'; desc = 'Estrés Crítico'; }
-      else if (score < 80) { color = 'var(--agri-amber)'; desc = 'Atención Sugerida'; }
-
-      scoreCircle.style.background = `conic-gradient(${color} ${score}%, var(--inner-bg) 0)`;
-      txtVal.innerText = score + '%';
-      txtDesc.innerText = desc;
-      txtDesc.style.color = color;
-    }
-
-    function actualizarTarjetasVisuales(humSuelo, temp, humAire, pctTanque, flujo, bombaActiva, autonomiaDias) {
-      document.getElementById('valTanqueTxt').innerText = pctTanque.toFixed(0) + '%';
-      document.getElementById('tankFill').style.height = Math.min(100, Math.max(0, pctTanque)) + '%';
-      document.getElementById('txtAutonomia').innerText = autonomiaDias >= 999 ? 'Autonomía: >999 días' : `Autonomía: ${autonomiaDias.toFixed(1)} días`;
-
-      document.getElementById('valSueloTxt').innerText = humSuelo.toFixed(1) + '%';
-      const plantSvg = document.getElementById('soilPlantSvg');
-      plantSvg.classList.remove('dry', 'wet');
-      if (humSuelo < 35) plantSvg.classList.add('dry');
-      else if (humSuelo > 60) plantSvg.classList.add('wet');
-
-      document.getElementById('valTempTxt').innerText = temp.toFixed(1) + '°C';
-      const thermoLine = document.getElementById('thermoLine');
-      const thermoBulb = document.getElementById('thermoBulb');
-      let tempPct = Math.min(100, Math.max(10, ((temp - 5) / 45) * 100));
-      thermoLine.style.height = tempPct + '%';
       
-      let thermoColor = '#10b981';
-      if (temp > 30) thermoColor = '#ef4444';
-      else if (temp < 15) thermoColor = '#3b82f6';
-      thermoLine.style.backgroundColor = thermoColor;
-      thermoBulb.style.backgroundColor = thermoColor;
-
-      document.getElementById('valHumAireTxt').innerText = humAire.toFixed(0) + '%';
-      const drops = [document.getElementById('drop1'), document.getElementById('drop2'), document.getElementById('drop3')];
-      if (humAire > 60) drops.forEach(d => d.classList.add('animating'));
-      else drops.forEach(d => d.classList.remove('animating'));
-
-      document.getElementById('valFlujoTxt').innerText = flujo.toFixed(3) + ' L/m';
-      const pipeCapsule = document.getElementById('pipeCapsule');
-      if (bombaActiva && flujo > 0.005) pipeCapsule.classList.add('active');
-      else pipeCapsule.classList.remove('active');
+      if (Notification.permission === "granted") {
+        alertasActivas = !alertasActivas;
+        actualizarBotonAlertas();
+        registrarLog(`🔔 Alertas del sistema: ${alertasActivas ? 'ACTIVADAS' : 'SILENCIADAS'}`, 'info');
+      } else {
+        Notification.requestPermission().then(permission => {
+          if (permission === "granted") {
+            alertasActivas = true;
+            actualizarBotonAlertas();
+            new Notification("🌱 Sistema de Riego Activo", { body: "Notificaciones de riesgo activadas." });
+          } else {
+            alert("Permiso de notificaciones denegado.");
+          }
+        });
+      }
     }
 
-    function initGraficos() {
-      const ctxLine = document.getElementById('lineChart').getContext('2d');
-      lineChart = new Chart(ctxLine, {
+    function actualizarBotonAlertas() {
+      const btn = document.getElementById('btnAlerts');
+      if (!btn) return;
+      if (alertasActivas) {
+        btn.classList.add('active-alert');
+        btn.innerText = "🔔 Alertas ON";
+      } else {
+        btn.classList.remove('active-alert');
+        btn.innerText = "🔔 Alertas OFF";
+      }
+    }
+
+    function dispararAlertaPush(titulo, cuerpo, hablar = true, claveDeduplicacion = 'GENERAL', cooldownMs = 60000) {
+      const ahora = Date.now();
+      const clave = String(claveDeduplicacion || titulo || 'GENERAL');
+      const ultimaPorClave = ultimaAlertaPorClave[clave] || 0;
+
+      if (ahora - ultimaPorClave < cooldownMs) return;
+      if (ahora - ultimaAlertaTime < 3000) return;
+
+      ultimaAlertaPorClave[clave] = ahora;
+      ultimaAlertaTime = ahora;
+
+      if (alertasActivas && Notification.permission === "granted") {
+        new Notification(titulo, { body: cuerpo });
+      }
+      if (hablar) {
+        hablarRespuesta(`${titulo}. ${cuerpo}`);
+      }
+    }
+
+    // =========================================================================
+    // BASE DE DATOS DUAL INDEXEDDB: DETALLE 24H + CICLO COMPLETO (V7.3 40 CAMPOS)
+    // =========================================================================
+    const HISTORIAL_DB_NOMBRE = 'RiegoR4_TelemetriaDB_v2';
+    const HISTORIAL_DB_VERSION = 2;
+    const STORE_DETALLE_24H = 'detalle_24h';
+    const STORE_CICLO_COMPLETO = 'ciclo_completo';
+
+    function abrirHistorialDB() {
+      if (historialDBPromise) return historialDBPromise;
+      historialDBPromise = new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) {
+          reject(new Error('IndexedDB no disponible en este navegador'));
+          return;
+        }
+        const req = indexedDB.open(HISTORIAL_DB_NOMBRE, HISTORIAL_DB_VERSION);
+        req.onupgradeneeded = (event) => {
+          const db = event.target.result;
+          if (!db.objectStoreNames.contains(STORE_DETALLE_24H)) {
+            const st24 = db.createObjectStore(STORE_DETALLE_24H, { keyPath: 'id', autoIncrement: true });
+            st24.createIndex('ts', 'ts', { unique: false });
+          }
+          if (!db.objectStoreNames.contains(STORE_CICLO_COMPLETO)) {
+            const stCiclo = db.createObjectStore(STORE_CICLO_COMPLETO, { keyPath: 'id', autoIncrement: true });
+            stCiclo.createIndex('ts', 'ts', { unique: false });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error || new Error('Error abriendo IndexedDB'));
+      });
+      return historialDBPromise;
+    }
+
+    function obtenerEstadoOperativoTexto(codigo) {
+      return ESTADOS_HARDWARE_MAP[Number(codigo)] || 'REPOSO';
+    }
+
+    function formatearFechaHoraCompleta(ts) {
+      const d = new Date(ts);
+      const fecha = d.toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      const hora = d.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      return { fecha, hora, etiqueta: `${fecha} ${hora}` };
+    }
+
+    function formatearEtiquetaGrafico(ts, ventana) {
+      const d = new Date(ts);
+      if (ventana === 'CYCLE') {
+        return `${d.toLocaleDateString('es-PE', { day: '2-digit', month: '2-digit' })} ${d.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' })}`;
+      }
+      if (ventana === '24H') {
+        return d.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
+      }
+      return d.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+
+    function actualizarEtiquetaEstadisticasHistorial() {
+      const lbl = document.getElementById('lblHistorialStats');
+      if (!lbl) return;
+      lbl.innerText = `BD Ciclo: ${historialCicloCompleto.length} pts | Detalle 24h: ${historialDetalle24h.length} pts`;
+    }
+
+    function cargarHistorialDesdeDB() {
+      historialCargaPromise = abrirHistorialDB()
+        .then(db => new Promise((resolve, reject) => {
+          const tx = db.transaction([STORE_DETALLE_24H, STORE_CICLO_COMPLETO], 'readwrite');
+          const st24 = tx.objectStore(STORE_DETALLE_24H);
+          const stCiclo = tx.objectStore(STORE_CICLO_COMPLETO);
+
+          const corte24h = Date.now() - VENTANA_24H_MS;
+          const reqPurga = st24.index('ts').openCursor(IDBKeyRange.upperBound(corte24h, true));
+          reqPurga.onsuccess = (ev) => {
+            const cursor = ev.target.result;
+            if (cursor) {
+              cursor.delete();
+              cursor.continue();
+            }
+          };
+
+          const req24 = st24.getAll();
+          const reqCiclo = stCiclo.getAll();
+
+          req24.onsuccess = () => {
+            historialDetalle24h = Array.isArray(req24.result) ? req24.result : [];
+            if (historialDetalle24h.length > 0) {
+              ultimoGuardadoDetalleDBTs = historialDetalle24h[historialDetalle24h.length - 1].ts;
+            }
+          };
+          reqCiclo.onsuccess = () => {
+            historialCicloCompleto = Array.isArray(reqCiclo.result) ? reqCiclo.result : [];
+            if (historialCicloCompleto.length > 0) {
+              const ultimo = historialCicloCompleto[historialCicloCompleto.length - 1];
+              ultimoRegistroCicloTs = ultimo.ts;
+              ultimoEstadoRiegoCiclo = `${ultimo.bomba ? 1 : 0}_${ultimo.estadoOperativo || ''}`;
+              ultimoPerfilCiclo = `${ultimo.cultivoNombre || ''}_${ultimo.etapaTexto || ''}_${ultimo.modo || ''}`;
+            }
+          };
+
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error || new Error('Error leyendo bitácora IndexedDB'));
+        }))
+        .then(() => {
+          actualizarEtiquetaEstadisticasHistorial();
+          renderizarGraficosSegunVentana();
+        })
+        .catch(() => {
+          actualizarEtiquetaEstadisticasHistorial();
+        });
+      return historialCargaPromise;
+    }
+
+    function guardarRegistroEnStore(storeName, registro, purgar24h = false) {
+      return abrirHistorialDB()
+        .then(db => new Promise((resolve, reject) => {
+          const tx = db.transaction(storeName, 'readwrite');
+          const store = tx.objectStore(storeName);
+          if (purgar24h) {
+            const corte24h = Date.now() - VENTANA_24H_MS;
+            const reqPurga = store.index('ts').openCursor(IDBKeyRange.upperBound(corte24h, true));
+            reqPurga.onsuccess = (ev) => {
+              const cursor = ev.target.result;
+              if (cursor) {
+                cursor.delete();
+                cursor.continue();
+              }
+            };
+          }
+          store.add(registro);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error || new Error(`Error guardando en ${storeName}`));
+        }))
+        .catch(() => {});
+    }
+
+    function registrarMuestraTelemetriaEnBitacoras(muestra) {
+      const ahora = muestra.ts;
+      const corte24h = ahora - VENTANA_24H_MS;
+
+      historialDetalle24h.push(muestra);
+      while (historialDetalle24h.length > 0 && historialDetalle24h[0].ts < corte24h) {
+        historialDetalle24h.shift();
+      }
+      if (historialDetalle24h.length > 9000) {
+        historialDetalle24h.splice(0, historialDetalle24h.length - 9000);
+      }
+
+      if (ahora - ultimoGuardadoDetalleDBTs >= 10000) {
+        ultimoGuardadoDetalleDBTs = ahora;
+        guardarRegistroEnStore(STORE_DETALLE_24H, muestra, true);
+      }
+
+      const claveEstadoRiego = `${muestra.bomba ? 1 : 0}_${muestra.estadoOperativo}`;
+      const clavePerfil = `${muestra.cultivoNombre}_${muestra.etapaTexto}_${muestra.modo}`;
+      const cambioEstadoRiego = claveEstadoRiego !== ultimoEstadoRiegoCiclo;
+      const cambioPerfil = clavePerfil !== ultimoPerfilCiclo;
+      const cumplioIntervalo5Min = (ahora - ultimoRegistroCicloTs) >= INTERVALO_CONSOLIDACION_CICLO_MS;
+
+      if (ultimoRegistroCicloTs === 0 || cambioEstadoRiego || cambioPerfil || cumplioIntervalo5Min) {
+        ultimoRegistroCicloTs = ahora;
+        ultimoEstadoRiegoCiclo = claveEstadoRiego;
+        ultimoPerfilCiclo = clavePerfil;
+        historialCicloCompleto.push(muestra);
+        guardarRegistroEnStore(STORE_CICLO_COMPLETO, muestra, false);
+      }
+
+      actualizarEtiquetaEstadisticasHistorial();
+    }
+
+    function diezmarSerie(lista, maxPuntos = 180) {
+      if (!Array.isArray(lista) || lista.length <= maxPuntos) return lista;
+      const paso = (lista.length - 1) / (maxPuntos - 1);
+      const resultado = [];
+      for (let i = 0; i < maxPuntos; i++) {
+        resultado.push(lista[Math.round(i * paso)]);
+      }
+      return resultado;
+    }
+
+    function cambiarVentanaHistorial(ventana) {
+      ventanaHistorialActiva = ventana;
+      ['LIVE', '24H', 'CYCLE'].forEach(v => {
+        const btn = document.getElementById(`btnRange${v}`);
+        if (btn) btn.classList.toggle('active', v === ventana);
+      });
+      const lblFin = document.getElementById('lblVentanaFinanciera');
+      if (lblFin) {
+        lblFin.innerText = ventana === 'LIVE' ? 'Vista: En vivo' : (ventana === '24H' ? 'Vista: Últimas 24h' : 'Vista: Todo el Ciclo');
+      }
+      renderizarGraficosSegunVentana();
+    }
+
+    function renderizarGraficosSegunVentana() {
+      let fuente = [];
+      if (ventanaHistorialActiva === 'LIVE') {
+        fuente = historialDetalle24h.slice(-30);
+      } else if (ventanaHistorialActiva === '24H') {
+        fuente = diezmarSerie(historialDetalle24h, 200);
+      } else {
+        fuente = diezmarSerie(historialCicloCompleto, 220);
+      }
+
+      const labels = fuente.map(r => formatearEtiquetaGrafico(r.ts, ventanaHistorialActiva));
+
+      if (lineChart) {
+        lineChart.data.labels = labels;
+        lineChart.data.datasets[0].data = fuente.map(r => r.humSuelo);
+        lineChart.data.datasets[1].data = fuente.map(r => r.temperatura);
+        lineChart.data.datasets[2].data = fuente.map(r => r.humAire);
+        lineChart.update('none');
+      }
+
+      if (financialChart) {
+        financialChart.data.labels = labels;
+        financialChart.data.datasets[0].data = fuente.map(r => Number((r.costoAgua || 0).toFixed(4)));
+        financialChart.data.datasets[1].data = fuente.map(r => Number((r.costoLuz || 0).toFixed(4)));
+        financialChart.data.datasets[2].data = fuente.map(r => Number((r.opex || 0).toFixed(4)));
+        financialChart.update('none');
+      }
+    }
+
+    function reiniciarBaseDatosCampana() {
+      const confirmar = confirm('¿Deseas limpiar toda la bitácora local (Últimas 24h y Todo el Ciclo) para iniciar una nueva campaña o prueba?');
+      if (!confirmar) return;
+
+      historialDetalle24h = [];
+      historialCicloCompleto = [];
+      ultimoRegistroCicloTs = 0;
+      ultimoEstadoRiegoCiclo = '';
+      ultimoPerfilCiclo = '';
+      ultimoGuardadoDetalleDBTs = 0;
+
+      abrirHistorialDB()
+        .then(db => new Promise((resolve, reject) => {
+          const tx = db.transaction([STORE_DETALLE_24H, STORE_CICLO_COMPLETO], 'readwrite');
+          tx.objectStore(STORE_DETALLE_24H).clear();
+          tx.objectStore(STORE_CICLO_COMPLETO).clear();
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        }))
+        .catch(() => {})
+        .finally(() => {
+          actualizarEtiquetaEstadisticasHistorial();
+          renderizarGraficosSegunVentana();
+          registrarLog('🗑️ Base de datos de campaña limpiada (0 registros). Listo para iniciar nueva prueba.', 'warn');
+        });
+    }
+
+    function generarFilaCSVRegistro(r, origenDato) {
+      const { fecha, hora } = formatearFechaHoraCompleta(r.ts);
+      const tAgua = parseFloat(document.getElementById('inputTarifaAgua').value) || 3.50;
+      const tElec = parseFloat(document.getElementById('inputTarifaElec').value) || 0.70;
+      const cAgua = r.costoAgua !== undefined ? r.costoAgua : (r.volAcumuladoL / 1000) * tAgua;
+      const cLuz = r.costoLuz !== undefined ? r.costoLuz : (r.energiaWh / 1000) * tElec;
+
+      const columnas = [
+        origenDato,
+        fecha,
+        hora,
+        r.canalOrigen || 'BLE',
+        r.cultivoNombre || 'Rabanito',
+        r.etapaTexto || 'Etapa 1',
+        r.modo || 'NORMAL',
+        r.estadoOperativo || (r.bomba ? 'PULSO_RIEGO' : 'REPOSO'),
+        r.diagnosticoSustrato || 'OPTIMO',
+        Number(r.humSuelo || 0).toFixed(2),
+        Number(r.umbralDisparo || 0).toFixed(2),
+        Number(r.temperatura || 0).toFixed(2),
+        Number(r.humAire || 0).toFixed(2),
+        Number(r.pctTanque || 0).toFixed(2),
+        Number(r.autonomiaDias || 0).toFixed(2),
+        r.bomba ? 1 : 0,
+        Number(r.flujo || 0).toFixed(3),
+        Number(r.volAcumuladoL || 0).toFixed(3),
+        Number(r.energiaWh || 0).toFixed(2),
+        Number(cAgua).toFixed(4),
+        Number(cLuz).toFixed(4),
+        Number(r.opex || 0).toFixed(4),
+        r.pulsoSeg || 0,
+        r.infiltracionSeg || 0,
+        r.bloqueoLluvia ? 1 : 0,
+        r.fuga ? 1 : 0,
+        r.flagEtapaPendiente ? 1 : 0
+      ];
+
+      return columnas.map(val => {
+        const s = String(val ?? '');
+        return /[",;\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      }).join(',');
+    }
+
+    async function exportarCSVGeneral() {
+      const encabezados = [
+        'Origen_Dato',
+        'Fecha',
+        'Hora',
+        'Canal_Conexion',
+        'Cultivo',
+        'Etapa_Fenologica',
+        'Modo_Operacion',
+        'Estado_Sistema',
+        'Diagnostico_Sustrato',
+        'Hum_Suelo_Pct',
+        'Umbral_Disparo_Pct',
+        'Temperatura_C',
+        'Hum_Aire_Pct',
+        'Tanque_Pct',
+        'Autonomia_Dias',
+        'Bomba_Activa',
+        'Flujo_L_min',
+        'Volumen_Acumulado_L',
+        'Energia_Wh',
+        'Costo_Agua_Soles',
+        'Costo_Luz_Soles',
+        'OPEX_Total_Soles',
+        'Pulso_Riego_Seg',
+        'Infiltracion_Seg',
+        'Bloqueo_Clima',
+        'Alerta_Fuga',
+        'Cambio_Etapa_Pendiente'
+      ];
+
+      const filas = [];
+
+      if (firebaseUrlActiva) {
+        try {
+          const res = await fetch(`${firebaseUrlActiva}/riego_r4/historial.json`, { cache: 'no-store' });
+          if (res.ok) {
+            const dataNube = await res.json();
+            if (dataNube && typeof dataNube === 'object') {
+              const entradas = Object.values(dataNube);
+              entradas.forEach(item => {
+                if (item && typeof item.trama === 'string') {
+                  const val = validarTramaTelemetria(item.trama);
+                  if (val.valido) {
+                    const d = val.valores;
+                    const cId = d[33];
+                    const eNum = d[34];
+                    const cultObj = CATALOGO_CULTIVOS[cId] || CATALOGO_CULTIVOS[1];
+                    const etObj = cultObj.etapas.find(x => x.num === eNum) || cultObj.etapas[0];
+                    const tsItem = Number.isFinite(item.ts) && item.ts > 1600000000000 ? item.ts : Date.now();
+                    filas.push(generarFilaCSVRegistro({
+                      ts: tsItem,
+                      canalOrigen: 'WIFI_NUBE',
+                      cultivoNombre: cultObj.nombre,
+                      etapaTexto: etObj ? etObj.texto : `Etapa ${eNum}`,
+                      modo: d[4] === 1 ? 'VIAJE' : 'NORMAL',
+                      estadoOperativo: obtenerEstadoOperativoTexto(d[39]),
+                      diagnosticoSustrato: 'NUBE_24_7',
+                      humSuelo: d[0],
+                      umbralDisparo: d[32],
+                      temperatura: d[1],
+                      humAire: d[2],
+                      pctTanque: d[25],
+                      autonomiaDias: d[36],
+                      bomba: d[3] === 1,
+                      flujo: d[26],
+                      volAcumuladoL: d[27],
+                      energiaWh: d[28],
+                      opex: d[29],
+                      pulsoSeg: d[37],
+                      infiltracionSeg: d[38],
+                      bloqueoLluvia: d[30] === 1,
+                      fuga: d[31] === 1,
+                      flagEtapaPendiente: d[35] === 1
+                    }, 'NUBE_24_7'));
+                  }
+                }
+              });
+            }
+          }
+        } catch (e) {
+          registrarLog('⚠️ No se pudo anexar historial remoto de Firebase; se exportarán registros locales.', 'warn');
+        }
+      }
+
+      historialCicloCompleto.forEach(r => {
+        filas.push(generarFilaCSVRegistro(r, 'CICLO_COMPLETO'));
+      });
+
+      historialDetalle24h.forEach(r => {
+        filas.push(generarFilaCSVRegistro(r, 'DETALLE_24H'));
+      });
+
+      if (filas.length === 0) {
+        registrarLog('⚠️ No hay registros en la bitácora para exportar todavía.', 'warn');
+        alert('Aún no existen registros almacenados en la bitácora.');
+        return;
+      }
+
+      const contenidoCSV = '\uFEFF' + encabezados.join(',') + '\n' + filas.join('\n');
+      const blob = new Blob([contenidoCSV], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const fechaHoy = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `SGRA_Bitacora_Maestra_${fechaHoy}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      registrarLog(`📥 CSV Maestro exportado (${filas.length} registros unificados).`, 'success');
+    }
+
+    function initChart() {
+      const ctx = document.getElementById('lineChart').getContext('2d');
+      lineChart = new Chart(ctx, {
         type: 'line',
         data: {
           labels: [],
           datasets: [
-            { label: 'Humedad Suelo (%)', data: [], borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.12)', tension: 0.4, fill: true },
-            { label: 'Temperatura (°C)', data: [], borderColor: '#f59e0b', backgroundColor: 'transparent', tension: 0.4 },
-            { label: 'Humedad Aire (%)', data: [], borderColor: '#38bdf8', backgroundColor: 'transparent', tension: 0.4 }
+            { label: 'Suelo (%)', data: [], borderColor: '#10b981', backgroundColor: 'rgba(16, 185, 129, 0.12)', tension: 0.35, fill: true, pointRadius: 2 },
+            { label: 'Temp (°C)', data: [], borderColor: '#ef4444', tension: 0.35, fill: false, pointRadius: 2 },
+            { label: 'Aire (%)', data: [], borderColor: '#38bdf8', tension: 0.35, fill: false, pointRadius: 2 }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          scales: { y: { min: 0, max: 100 } },
-          plugins: { legend: { labels: { color: '#64748b', font: { size: 11, weight: 'bold' } } } }
+          plugins: { legend: { labels: { color: '#94a3b8', font: { size: 11 } } } },
+          scales: {
+            y: { beginAtZero: true, max: 100, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#94a3b8' } },
+            x: { grid: { display: false }, ticks: { color: '#94a3b8', maxTicksLimit: 10 } }
+          }
         }
       });
 
@@ -4320,70 +4981,48 @@
         data: {
           labels: [],
           datasets: [
-            { label: 'Costo Agua (S/)', data: [], borderColor: '#38bdf8', backgroundColor: 'rgba(56, 189, 248, 0.1)', tension: 0.3, fill: true },
-            { label: 'Costo Luz (S/)', data: [], borderColor: '#f59e0b', backgroundColor: 'transparent', tension: 0.3 },
-            { label: 'Costo Total OPEX (S/)', data: [], borderColor: '#10b981', backgroundColor: 'transparent', borderWidth: 3, tension: 0.3 }
+            { label: 'Agua (S/)', data: [], borderColor: '#0284c7', backgroundColor: 'rgba(2, 132, 199, 0.1)', tension: 0.3, fill: true, pointRadius: 2 },
+            { label: 'Luz (S/)', data: [], borderColor: '#f59e0b', tension: 0.3, fill: false, pointRadius: 2 },
+            { label: 'Total OPEX (S/)', data: [], borderColor: '#10b981', borderWidth: 2.5, tension: 0.3, fill: false, pointRadius: 2 }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          scales: { y: { beginAtZero: true } },
-          plugins: { legend: { labels: { color: '#64748b', font: { size: 11, weight: 'bold' } } } }
+          plugins: { legend: { labels: { color: '#94a3b8', font: { size: 11 } } } },
+          scales: {
+            y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#94a3b8' } },
+            x: { grid: { display: false }, ticks: { color: '#94a3b8', maxTicksLimit: 10 } }
+          }
         }
-      });
-    }
-
-    function actualizarEstiloGrafico(tema) {
-      const textColor = tema === 'dark' ? '#94a3b8' : '#475569';
-      const gridColor = tema === 'dark' ? 'rgba(51, 65, 85, 0.4)' : 'rgba(203, 213, 225, 0.5)';
-      [lineChart, financialChart].forEach(chart => {
-        if (!chart) return;
-        chart.options.plugins.legend.labels.color = textColor;
-        if (chart.options.scales.x) { chart.options.scales.x.ticks.color = textColor; chart.options.scales.x.grid.color = gridColor; }
-        if (chart.options.scales.y) { chart.options.scales.y.ticks.color = textColor; chart.options.scales.y.grid.color = gridColor; }
-        chart.update();
       });
     }
 
     async function conectarBLE() {
+      if (!navigator.bluetooth) { alert("Usa Google Chrome o Edge con soporte Web Bluetooth."); return; }
+
+      if (canalActivoTipo === 'CLOUD') {
+        desconectarNubeCloud();
+      }
+
+      desconexionManualSolicitada = false;
+      autoReconnectActive = false;
+      reconectandoEnCurso = false;
+      const sesionActual = ++sesionBLEId;
+
       try {
-        if (!navigator.bluetooth) {
-          alert("Tu navegador no soporta Web Bluetooth. Usa Google Chrome o Microsoft Edge.");
-          return;
-        }
-
-        // Exclusión mutua estricta: si la nube 24/7 está activa, se desconecta antes de usar BLE
-        if (canalActivoTipo === 'CLOUD' || cloudPollInterval) {
-          desconectarNubeCloud();
-        }
-
-        desconexionManualSolicitada = false;
-        autoReconnectActive = false;
-        reconectandoEnCurso = false;
-        sesionBLEId++;
-        const sesionActual = sesionBLEId;
-
-        if (comandoPendiente) {
-          clearTimeout(comandoPendiente.timeout);
-          comandoPendiente.resolve(false);
-          comandoPendiente = null;
-        }
-
-        registrarLog('Buscando nodo Arduino Riego_Arduino_R4...', 'info');
+        registrarLog('Iniciando vinculación Bluetooth BLE...', 'info');
         const device = await navigator.bluetooth.requestDevice({
-          filters: [{ namePrefix: 'Riego' }],
+          filters: [{ name: 'SistemaRiego_R4' }],
           optionalServices: [SERVICE_UUID]
         });
 
-        if (bluetoothDevice && bluetoothDevice !== device && bluetoothDevice.gatt && bluetoothDevice.gatt.connected) {
-          try { bluetoothDevice.gatt.disconnect(); } catch (e) {}
-        }
+        if (sesionActual !== sesionBLEId || desconexionManualSolicitada) return;
 
         bluetoothDevice = device;
-        configurarAutoReconexion(bluetoothDevice);
+        configurarAutoReconexion(device);
 
-        const server = await bluetoothDevice.gatt.connect();
+        const server = await device.gatt.connect();
         await configurarCaracteristicasBLE(server);
 
         if (sesionActual !== sesionBLEId || desconexionManualSolicitada) {
@@ -4394,106 +5033,234 @@
         establecerCanalActivo('BLE');
         actualizarEstadoSyncComando('CONFIRMED', 'Enlace BLE listo');
         supervisarEstadoTelemetriaBLE();
-        registrarLog(`✅ Conectado a ${bluetoothDevice.name} y notificaciones suscritas. Esperando tramas en vivo...`, 'success');
-        hablarRespuesta("Conexión Bluetooth establecida.");
-      } catch (error) {
+        registrarLog('✅ Canal BLE verificado y suscrito. Esperando tramas válidas de Arduino...', 'success');
+
+      } catch (err) {
         limpiarReferenciasBLE(true);
+        if (canalActivoTipo === 'BLE') establecerCanalActivo('NONE');
+        aplicarEstadoUIHardwareDesconectado('SIN CONEXIÓN');
         supervisarEstadoTelemetriaBLE();
-        registrarLog(`❌ Error de conexión: ${error.message || error}`, 'danger');
+        const detalleError = err && err.message ? err.message : String(err);
+        registrarLog(`❌ Error en vinculación BLE: ${detalleError}`, 'danger');
+      }
+    }
+
+    async function enviarComando(cmd) {
+      const comandoLimpio = typeof cmd === 'string' ? cmd.trim() : '';
+      if (!comandoLimpio) return false;
+
+      if (comandoLimpio.startsWith('SET_ETAPA:')) {
+        const partes = comandoLimpio.slice('SET_ETAPA:'.length).split(',');
+        const idC = parseInt(partes[0], 10);
+        const numE = parseInt(partes[1], 10);
+        const valid = validarCultivoYEtapaFenologica(idC, numE);
+        if (!valid.valido) {
+          registrarLog(`⚠️ Comando bloqueado (${comandoLimpio}): ${valid.motivo}`, 'warn');
+          actualizarEstadoSyncComando('FAILED', 'Etapa inválida');
+          return false;
+        }
+        ultimaSolicitudCambioPerfil = { tipo: 'SET_ETAPA', idCultivo: valid.idCultivo, numEtapa: valid.numEtapa };
+      } else if (comandoLimpio.startsWith('SET_HUM:')) {
+        const partesHum = comandoLimpio.slice('SET_HUM:'.length).split(',');
+        const minH = parseFloat(partesHum[0]);
+        const maxH = parseFloat(partesHum[1]);
+        if (!Number.isFinite(minH) || !Number.isFinite(maxH) || minH < 5 || maxH > 95 || maxH - minH < 5) {
+          registrarLog(`⚠️ Comando bloqueado (${comandoLimpio}): Rango de humedad inválido (debe existir margen >= 5%).`, 'warn');
+          actualizarEstadoSyncComando('FAILED', 'Rango inválido');
+          return false;
+        }
+        ultimaSolicitudCambioPerfil = { tipo: 'SET_HUM', min: minH, max: maxH };
+      }
+
+      if (comandoPendiente) {
+        registrarLog(`⏳ Ya existe un comando en curso (${comandoPendiente.comando}). Espera confirmación...`, 'warn');
+        return false;
+      }
+
+      // OPCIÓN A: ENVÍO DIRECTO POR BLUETOOTH BLE
+      if (canalActivoTipo === 'BLE' && comandoCharacteristic && bluetoothDevice && bluetoothDevice.gatt && bluetoothDevice.gatt.connected) {
+        const token = ++secuenciaComandoId;
+        actualizarEstadoSyncComando('SENDING', `Enviando ${comandoLimpio}...`);
+
+        return await new Promise((resolve) => {
+          const timeout = setTimeout(() => {
+            if (comandoPendiente && comandoPendiente.token === token) {
+              comandoPendiente = null;
+              actualizarEstadoSyncComando('FAILED', `Timeout: ${comandoLimpio}`);
+              registrarLog(`⚠️ Tiempo agotado esperando confirmación de "${comandoLimpio}" en Arduino.`, 'warn');
+              resolve(false);
+            }
+          }, 3000);
+
+          comandoPendiente = { comando: comandoLimpio, token, resolve, timeout };
+          comandoCharacteristic.writeValue(new TextEncoder().encode(comandoLimpio))
+            .then(() => {
+              registrarLog(`📤 Comando BLE enviado [#${token}]: ${comandoLimpio}`, 'info');
+            })
+            .catch(e => {
+              if (comandoPendiente && comandoPendiente.token === token) {
+                clearTimeout(timeout);
+                comandoPendiente = null;
+              }
+              actualizarEstadoSyncComando('FAILED', `Error BLE: ${comandoLimpio}`);
+              registrarLog(`❌ Error al transmitir comando "${comandoLimpio}": ${e.message}`, 'danger');
+              resolve(false);
+            });
+        });
+      }
+
+      // OPCIÓN B: ENVÍO REMOTO POR WIFI · NUBE 24/7 (FIREBASE RTDB)
+      if (canalActivoTipo === 'CLOUD' && firebaseUrlActiva) {
+        const token = ++secuenciaComandoId;
+        actualizarEstadoSyncComando('SENDING', `Nube: ${comandoLimpio}...`);
+        try {
+          const res = await fetch(`${firebaseUrlActiva}/riego_r4/comando.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(comandoLimpio)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          registrarLog(`☁️ Comando remoto enviado a Nube 24/7: ${comandoLimpio}`, 'info');
+
+          for (let i = 0; i < 6; i++) {
+            await new Promise(r => setTimeout(r, 800));
+            const resResp = await fetch(`${firebaseUrlActiva}/riego_r4/respuesta.json`, { cache: 'no-store' });
+            if (resResp.ok) {
+              const respTxt = await resResp.json();
+              if (typeof respTxt === 'string' && respTxt.length > 0 && respTxt !== 'LISTO') {
+                const esError = respTxt.startsWith('ERROR:');
+                const esPend = respTxt.includes('PENDIENTE');
+                if (esPend) {
+                  const detallePerfil = describirDetallePendienteArduino(respTxt);
+                  cambioEtapaPendienteEnArduino = true;
+                  mostrarBannerPendiente(true, `⏳ Configuración pendiente en cola (${detallePerfil}). Se aplicará automáticamente al finalizar el riego e infiltración en curso.`);
+                } else if (respTxt.startsWith('OK:ETAPA_SELECCIONADA:') || respTxt.startsWith('OK:SET_HUM:')) {
+                  cambioEtapaPendienteEnArduino = false;
+                  etapaObjetivoPendiente = null;
+                  ultimaSolicitudCambioPerfil = null;
+                  mostrarBannerPendiente(false);
+                }
+                registrarLog(`📩 Arduino (vía Nube): ${respTxt}`, esError ? 'danger' : 'success');
+                actualizarEstadoSyncComando(esError ? 'FAILED' : 'CONFIRMED', esError ? respTxt : `Confirmado: ${comandoLimpio}`);
+                return !esError;
+              }
+            }
+          }
+
+          actualizarEstadoSyncComando('CONFIRMED', `Encolado en Nube: ${comandoLimpio}`);
+          return true;
+        } catch (err) {
+          actualizarEstadoSyncComando('FAILED', `Error Nube: ${comandoLimpio}`);
+          registrarLog(`❌ Error enviando comando por Nube 24/7: ${err.message}`, 'danger');
+          return false;
+        }
+      }
+
+      registrarLog(`⚠️ Comando no enviado ("${comandoLimpio}"): Conecta Bluetooth BLE o WiFi · Nube 24/7 primero.`, 'warn');
+      actualizarEstadoSyncComando('FAILED', 'Sin conexión activa');
+      return false;
+    }
+
+    async function controlarBomba(cmd) {
+      if (cmd !== 'BOMBA_OFF' && verificarBloqueoHoraActual()) {
+        registrarLog(`🔒 Riego bloqueado por horario de descanso (${horarioBloqueo.inicio} - ${horarioBloqueo.fin}).`, 'warn');
+        hablarRespuesta("Riego bloqueado por el horario de descanso nocturno configurado.", true);
+        return false;
+      }
+      return await enviarComando(cmd);
+    }
+
+    function actualizarEtiquetasPersonalizadas() {
+      let min = parseInt(document.getElementById('sliderMin').value, 10);
+      let max = parseInt(document.getElementById('sliderMax').value, 10);
+      if (min >= max - 5) {
+        max = Math.min(95, min + 5);
+        document.getElementById('sliderMax').value = max;
+      }
+      document.getElementById('lblMinVal').innerText = min + "%";
+      document.getElementById('lblMaxVal').innerText = max + "%";
+    }
+
+    async function actualizarSlidersPersonalizados() {
+      actualizarEtiquetasPersonalizadas();
+      const min = parseInt(document.getElementById('sliderMin').value, 10);
+      const max = parseInt(document.getElementById('sliderMax').value, 10);
+      return await enviarComando(`SET_HUM:${min},${max}`);
+    }
+
+    async function actualizarTarifasArduino() {
+      const agua = parseFloat(document.getElementById('inputTarifaAgua').value) || 3.50;
+      const elec = parseFloat(document.getElementById('inputTarifaElec').value) || 0.70;
+      const ok = await enviarComando(`SET_TARIFAS:${agua.toFixed(2)},${elec.toFixed(2)}`);
+      if (ok) {
+        localStorage.setItem('riegoTarifas', JSON.stringify({ agua, elec }));
+        registrarLog(`💾 Tarifas actualizadas y confirmadas: Agua S/${agua.toFixed(2)}/m³, Luz S/${elec.toFixed(2)}/kWh`, 'success');
       }
     }
 
     function recibirTelemetria(event) {
-      const value = new TextDecoder('utf-8').decode(event.target.value);
-      procesarTramaCruda(value);
+      const texto = new TextDecoder('utf-8').decode(event.target.value);
+      procesarTramaCruda(texto);
     }
 
-    function procesarTramaCruda(value) {
-      const validacion = validarTramaTelemetria37(value);
+    function procesarTramaCruda(texto) {
+      const validacion = validarTramaTelemetria(texto);
+
       if (!validacion.valido) {
-        registrarLog(`⚠️ Trama descartada [${validacion.categoria}]: ${validacion.mensaje}`, 'warn');
-        supervisarEstadoTelemetriaBLE();
+        registrarLog(`⚠️ Trama inválida descartada [${validacion.categoria}]: ${validacion.mensaje}`, 'warn');
         return;
       }
 
-      ultimaTelemetriaValidaTs = Date.now();
+      const d = validacion.valores;
+      const ahoraTs = Date.now();
+      ultimaTelemetriaValidaTs = ahoraTs;
       supervisarEstadoTelemetriaBLE();
 
-      const datos = validacion.valores;
+      const humSuelo = d[0];
+      const temp = d[1];
+      const humAire = d[2];
+      const bomba = d[3] === 1;
+      const modoViaje = d[4] === 1;
 
-      const humSuelo = datos[0];
-      const temp = datos[1];
-      const humAire = datos[2];
-      const bomba = datos[3] === 1;
-      const modoViaje = datos[4] === 1;
-      const pctTanque = datos[25];
-      const flujo = datos[26];
-      volAcumuladoL = datos[27];
-      const energiaWh = datos[28];
-      const opex = datos[29];
-      const bloqueoLluvia = datos[30] === 1;
-      const fuga = datos[31] === 1;
-      const umbralDisparo = datos[32];
-      const idCultivo = datos[33];
-      const numEtapa = datos[34];
-      const flagEtapaPendiente = datos[35] === 1;
-      const autonomiaDias = datos[36];
+      actualizarPinesBoard(d);
+
+      const pctTanque = d[25];
+      const flujo = d[26];
+      volAcumuladoL = d[27];
+      const energiaWh = d[28];
+      const opex = d[29];
+      const bloqueoLluvia = d[30] === 1;
+      const fuga = d[31] === 1;
+      const umbral = d[32];
+      const idCultivo = d[33];
+      const numEtapa = d[34];
+      const flagEtapaPendiente = d[35] === 1;
+      const autonomiaDias = d[36];
+      const pulsoSeg = d[37];
+      const infiltracionSeg = d[38];
+      const estadoCodigo = d[39];
+      const estadoOperativo = obtenerEstadoOperativoTexto(estadoCodigo);
+
+      const tAgua = parseFloat(document.getElementById('inputTarifaAgua').value) || 3.50;
+      const tElec = parseFloat(document.getElementById('inputTarifaElec').value) || 0.70;
+      const costoAgua = (volAcumuladoL / 1000) * tAgua;
+      const costoLuz = (energiaWh / 1000) * tElec;
 
       estadoHardwareConfirmado.idCultivo = idCultivo;
       estadoHardwareConfirmado.numEtapa = numEtapa;
       estadoHardwareConfirmado.modoViaje = modoViaje;
       estadoHardwareConfirmado.bombaActiva = bomba;
       estadoHardwareConfirmado.bloqueoLluvia = bloqueoLluvia;
-
-      actualizarDiagnosticoSustrato(humSuelo, volAcumuladoL, bomba, umbralDisparo, temp);
-      actualizarTarjetasVisuales(humSuelo, temp, humAire, pctTanque, flujo, bomba, autonomiaDias);
+      ultimoBloqueoClimaConfirmadoArduino = bloqueoLluvia;
+      actualizarEstadoPanelClima();
 
       const selCultivo = document.getElementById('selectCultivo');
       const selEtapa = document.getElementById('selectEtapa');
-      if (selCultivo && document.activeElement !== selCultivo) {
+      if (selCultivo && selCultivo.value !== String(idCultivo)) {
         selCultivo.value = String(idCultivo);
         poblarSelectEtapas(idCultivo, numEtapa);
-      }
-      if (selEtapa && document.activeElement !== selEtapa) {
-        selEtapa.value = String(numEtapa);
-      }
-      actualizarTarjetaFenologica(idCultivo, numEtapa, umbralDisparo);
-
-      if (flagEtapaPendiente) {
-        cambioEtapaPendienteEnArduino = true;
-        let detalleColado = 'Cambio de etapa/perfil en cola';
-        if (etapaObjetivoPendiente) {
-          const validObj = validarCultivoYEtapaFenologica(etapaObjetivoPendiente.idCultivo, etapaObjetivoPendiente.numEtapa);
-          if (validObj.valido) {
-            const etObj = validObj.cultInfo.etapas.find(e => e.num === validObj.numEtapa);
-            detalleColado = `${validObj.cultInfo.nombre} — ${etObj ? etObj.texto : 'Etapa ' + validObj.numEtapa}`;
-          }
-        }
-        mostrarBannerPendiente(true, `⏳ Configuración pendiente en cola (${detalleColado}). Se aplicará automáticamente al finalizar el riego e infiltración en curso.`);
-      } else if (cambioEtapaPendienteEnArduino) {
-        cambioEtapaPendienteEnArduino = false;
-        etapaObjetivoPendiente = null;
-        ultimaSolicitudCambioPerfil = null;
-        mostrarBannerPendiente(false);
-        const cultInfo = CATALOGO_CULTIVOS[idCultivo] || CATALOGO_CULTIVOS[1];
-        registrarLog(`✅ Configuración pendiente aplicada: ${cultInfo.nombre} - Etapa ${numEtapa}.`, 'success');
-        hablarRespuesta(`Se aplicó el cambio de etapa pendiente. ${cultInfo.nombre}, etapa ${numEtapa}.`);
-      }
-
-      document.getElementById('txtVolumenTotal').innerText = volAcumuladoL.toFixed(3) + ' L';
-      document.getElementById('txtEnergiaTotal').innerText = energiaWh.toFixed(2) + ' Wh';
-      document.getElementById('txtOpexSoles').innerText = 'S/ ' + opex.toFixed(3);
-
-      const elBomba = document.getElementById('txtEstadoBomba');
-      const elSoft = document.getElementById('txtSoftStart');
-      if (bomba) {
-        elBomba.innerText = "ON (100%)";
-        elBomba.style.color = "var(--agri-green)";
-        elSoft.innerText = "Soft-Start Activo";
-      } else {
-        elBomba.innerText = "OFF";
-        elBomba.style.color = "var(--agri-red)";
-        elSoft.innerText = "Soft-Start Ready";
+      } else if (selEtapa && selEtapa.value !== String(numEtapa)) {
+        poblarSelectEtapas(idCultivo, numEtapa);
       }
 
       const btnViaje = document.getElementById('btnModoViaje');
@@ -4503,315 +5270,197 @@
         btnNormal.className = modoViaje ? 'btn-mode-select hw-cmd-control' : 'btn-mode-select active-normal hw-cmd-control';
       }
 
-      const flagPiso = document.getElementById('flagPisoTanque');
-      if (pctTanque <= 15) {
-        flagPiso.innerText = "BLOQUEO (≤15%)"; flagPiso.className = "val alert";
-        if (!tanqueBajoAnterior) {
-          enviarNotificacionPush("🚨 Tanque al Límite (15%)", "Riego bloqueado para proteger bomba.");
+      if (flagEtapaPendiente) {
+        cambioEtapaPendienteEnArduino = true;
+        let textoBanner = '⏳ Cambio de etapa pendiente en Arduino. Se aplicará automáticamente al finalizar el pulso/infiltración actual.';
+        if (etapaObjetivoPendiente) {
+          const cultObjPend = CATALOGO_CULTIVOS[etapaObjetivoPendiente.idCultivo] || CATALOGO_CULTIVOS[1];
+          const etObjPend = cultObjPend.etapas.find(e => e.num === etapaObjetivoPendiente.numEtapa);
+          textoBanner = `⏳ Cambio pendiente en cola (${cultObjPend.nombre} — ${etObjPend ? etObjPend.texto : 'Etapa ' + etapaObjetivoPendiente.numEtapa}). Se aplicará automáticamente al terminar el pulso/infiltración.`;
         }
-        tanqueBajoAnterior = true;
+        mostrarBannerPendiente(true, textoBanner);
+      } else if (cambioEtapaPendienteEnArduino) {
+        cambioEtapaPendienteEnArduino = false;
+        etapaObjetivoPendiente = null;
+        ultimaSolicitudCambioPerfil = null;
+        mostrarBannerPendiente(false);
+        const cultConfirmado = CATALOGO_CULTIVOS[idCultivo] || CATALOGO_CULTIVOS[1];
+        registrarLog(`✅ Etapa pendiente aplicada por Arduino: ${cultConfirmado.nombre} (Etapa ${numEtapa}).`, 'success');
+      }
+
+      actualizarTarjetaFenologica(idCultivo, numEtapa, umbral);
+
+      document.getElementById('tankFill').style.height = pctTanque + '%';
+      document.getElementById('valTanqueTxt').innerText = pctTanque.toFixed(0) + '%';
+      document.getElementById('txtAutonomia').innerText = `Autonomía: ${autonomiaDias >= 900 ? 'Alta (>30d)' : autonomiaDias.toFixed(1) + ' días'}`;
+
+      document.getElementById('valSueloTxt').innerText = humSuelo.toFixed(1) + '%';
+      const plantSvg = document.getElementById('soilPlantSvg');
+      plantSvg.classList.remove('dry', 'wet');
+      if (humSuelo < umbral) plantSvg.classList.add('dry');
+      else if (humSuelo > 75) plantSvg.classList.add('wet');
+
+      document.getElementById('valTempTxt').innerText = temp.toFixed(1) + '°C';
+      let pctTemp = Math.min(Math.max((temp / 50) * 100, 10), 100);
+      const tLine = document.getElementById('thermoLine');
+      const tBulb = document.getElementById('thermoBulb');
+      tLine.style.height = pctTemp + '%';
+      const colorTemp = temp > 30 ? '#ef4444' : (temp < 18 ? '#38bdf8' : '#10b981');
+      tLine.style.backgroundColor = colorTemp;
+      tBulb.style.backgroundColor = colorTemp;
+
+      document.getElementById('valHumAireTxt').innerText = humAire.toFixed(0) + '%';
+      const drops = [document.getElementById('drop1'), document.getElementById('drop2'), document.getElementById('drop3')];
+      if (humAire >= 75) drops.forEach(dr => dr.classList.add('animating'));
+      else drops.forEach(dr => dr.classList.remove('animating'));
+
+      document.getElementById('valFlujoTxt').innerText = flujo.toFixed(3) + ' L/m';
+      const pipeCapsule = document.getElementById('pipeCapsule');
+      if (flujo > 0.01) pipeCapsule.classList.add('active');
+      else pipeCapsule.classList.remove('active');
+
+      document.getElementById('txtVolumenTotal').innerText = volAcumuladoL.toFixed(3) + ' L';
+      document.getElementById('txtEnergiaTotal').innerText = energiaWh.toFixed(2) + ' Wh';
+      document.getElementById('txtOpexSoles').innerText = 'S/ ' + opex.toFixed(3);
+
+      const diagnosticoSustrato = actualizarDiagnosticoSustrato(humSuelo, volAcumuladoL, bomba, umbral, temp);
+
+      const elBomba = document.getElementById('txtEstadoBomba');
+      const elSoft = document.getElementById('txtSoftStart');
+      if (bomba) {
+        elBomba.innerText = "REGANDO (ON)";
+        elBomba.style.color = "var(--agri-green)";
+        elSoft.innerText = `MOSFET Activo · ${estadoOperativo}`;
       } else {
-        flagPiso.innerText = "OK (>15%)"; flagPiso.className = "val";
+        elBomba.innerText = "OFF";
+        elBomba.style.color = "var(--agri-red)";
+        elSoft.innerText = estadoCodigo === 2
+          ? `Infiltración activa (${infiltracionSeg}s)`
+          : `Soft-Start Ready · ${estadoOperativo}`;
+      }
+
+      document.getElementById('flagUmbralActivo').innerText = umbral.toFixed(1) + "%";
+      document.getElementById('flagPisoTanque').innerText = pctTanque <= 15 ? "BLOQUEO (≤15%)" : "OK (>15%)";
+      document.getElementById('flagPisoTanque').className = pctTanque <= 15 ? "val alert" : "val";
+      if (pctTanque <= 15 && !tanqueBajoAnterior) {
+        tanqueBajoAnterior = true;
+        dispararAlertaPush("🚨 Tanque Bajo (≤15%)", `Nivel crítico (${pctTanque.toFixed(0)}%). Bomba protegida.`, true, 'TANQUE_BAJO', 180000);
+      } else if (pctTanque > 20) {
         tanqueBajoAnterior = false;
       }
 
-      const flagClima = document.getElementById('flagBloqueoClima');
-      if (bloqueoLluvia) {
-        flagClima.innerText = "LLUVIA/CLIMA"; flagClima.className = "val alert";
-      } else {
-        flagClima.innerText = "DESPEJADO"; flagClima.className = "val";
-      }
-      actualizarPanelEstadoClima();
+      document.getElementById('flagBloqueoClima').innerText = bloqueoLluvia ? "LLUVIA / HÚMEDO" : "DESPEJADO";
+      document.getElementById('flagBloqueoClima').className = bloqueoLluvia ? "val alert" : "val";
 
-      const flagFuga = document.getElementById('flagFuga');
-      if (fuga) {
-        flagFuga.innerText = "¡FUGA DETECTADA!"; flagFuga.className = "val alert";
-        if (!fugaAnterior) {
-          enviarNotificacionPush("🚨 ALERTA DE FUGA", "Flujo anómalo o tanque bajando sin riego.");
-          hablarRespuesta("Alerta crítica. Fuga de agua detectada.", true);
-        }
+      document.getElementById('flagFuga').innerText = fuga ? "¡FUGA!" : "SIN FUGA";
+      document.getElementById('flagFuga').className = fuga ? "val alert" : "val";
+      if (fuga && !fugaAnterior) {
         fugaAnterior = true;
-      } else {
-        flagFuga.innerText = "SIN FUGA"; flagFuga.className = "val";
+        dispararAlertaPush("🚨 ALERTA DE FUGA DE AGUA", "Flujo detectado con bomba apagada.", true, 'FUGA_AGUA', 90000);
+      } else if (!fuga) {
         fugaAnterior = false;
       }
 
-      document.getElementById('flagUmbralActivo').innerText = umbralDisparo.toFixed(1) + '%';
+      let estadoTerm = "NORMAL";
+      let alertTerm = false;
+      if (temp > 30) { estadoTerm = "CALOR (>30°C)"; alertTerm = true; }
+      else if (humAire >= 85 && humAire <= 90) { estadoTerm = "RETARDO 5m (85-90%)"; alertTerm = true; }
+      else if (humAire > 90) { estadoTerm = "BLOQUEO ROCÍO (>90%)"; alertTerm = true; }
+      document.getElementById('flagTermico').innerText = estadoTerm;
+      document.getElementById('flagTermico').className = alertTerm ? "val alert" : "val";
 
-      const flagTermico = document.getElementById('flagTermico');
-      if (temp > 30) { flagTermico.innerText = "CALOR (>30°C)"; flagTermico.className = "val alert"; }
-      else if (humAire >= 85 && humAire <= 90) { flagTermico.innerText = "RH 85-90% (+5m)"; flagTermico.className = "val"; }
-      else if (humAire > 90) { flagTermico.innerText = "SATURACIÓN (>90%)"; flagTermico.className = "val alert"; }
-      else { flagTermico.innerText = "NORMAL"; flagTermico.className = "val"; }
+      let score = 100 - Math.abs(humSuelo - (umbral + 7)) * 1.1;
+      if (temp > 32) score -= (temp - 32) * 3;
+      if (fuga) score -= 40;
+      score = Math.min(Math.max(Math.round(score), 15), 100);
+      document.getElementById('txtScoreVal').innerText = score + "%";
+      const sCircle = document.getElementById('scoreCircle');
+      const sColor = score >= 80 ? 'var(--agri-green)' : (score >= 55 ? 'var(--agri-amber)' : 'var(--agri-red)');
+      sCircle.style.background = `conic-gradient(${sColor} ${score}%, var(--inner-bg) 0)`;
+      document.getElementById('txtScoreDesc').innerText = score >= 80 ? "Confort Óptimo" : (score >= 55 ? "Atención Requerida" : "Estrés Crítico");
 
-      calcularCropScore(humSuelo, temp, humAire, pctTanque, fuga, umbralDisparo);
-      actualizarPinesBoard(datos);
+      const cultObj = CATALOGO_CULTIVOS[idCultivo] || CATALOGO_CULTIVOS[1];
+      const etapaObj = cultObj.etapas.find(e => e.num === numEtapa) || cultObj.etapas[0];
 
-      const hora = new Date().toLocaleTimeString();
-      const registro = {
-        ts: Date.now(),
-        hora,
-        cultivo: CATALOGO_CULTIVOS[idCultivo] ? CATALOGO_CULTIVOS[idCultivo].nombre : idCultivo,
-        etapa: numEtapa,
+      const muestraActual = {
+        ts: ahoraTs,
+        canalOrigen: canalActivoTipo === 'CLOUD' ? 'WIFI_NUBE' : 'BLE',
+        cultivoNombre: cultObj.nombre,
+        etapaTexto: etapaObj ? etapaObj.texto : `Etapa ${numEtapa}`,
+        modo: modoViaje ? 'VIAJE' : 'NORMAL',
+        estadoOperativo,
+        diagnosticoSustrato,
         humSuelo,
-        temp,
+        umbralDisparo: umbral,
+        temperatura: temp,
         humAire,
         pctTanque,
+        autonomiaDias,
+        bomba,
         flujo,
         volAcumuladoL,
+        energiaWh,
+        costoAgua,
+        costoLuz,
         opex,
-        bomba: bomba ? 'ON' : 'OFF'
+        pulsoSeg,
+        infiltracionSeg,
+        bloqueoLluvia,
+        fuga,
+        flagEtapaPendiente
       };
-      historialDatos.push(registro);
-      guardarRegistroHistorialDB(registro);
-      if (historialDatos.length > 5000) historialDatos.shift();
 
-      if (lineChart) {
-        lineChart.data.labels.push(hora);
-        lineChart.data.datasets[0].data.push(humSuelo);
-        lineChart.data.datasets[1].data.push(temp);
-        lineChart.data.datasets[2].data.push(humAire);
-        if (lineChart.data.labels.length > 20) {
-          lineChart.data.labels.shift();
-          lineChart.data.datasets.forEach(ds => ds.data.shift());
-        }
-        lineChart.update();
-      }
-
-      if (financialChart) {
-        const tarifaAgua = parseFloat(document.getElementById('inputTarifaAgua').value) || 3.50;
-        const costoAgua = (volAcumuladoL / 1000.0) * tarifaAgua;
-        const costoLuz = Math.max(0, opex - costoAgua);
-
-        financialChart.data.labels.push(hora);
-        financialChart.data.datasets[0].data.push(costoAgua.toFixed(4));
-        financialChart.data.datasets[1].data.push(costoLuz.toFixed(4));
-        financialChart.data.datasets[2].data.push(opex.toFixed(4));
-        if (financialChart.data.labels.length > 20) {
-          financialChart.data.labels.shift();
-          financialChart.data.datasets.forEach(ds => ds.data.shift());
-        }
-        financialChart.update();
-      }
+      registrarMuestraTelemetriaEnBitacoras(muestraActual);
+      renderizarGraficosSegunVentana();
     }
 
-    async function enviarComando(comando) {
-      // Si está conectado vía WiFi Nube 24/7, enviamos el comando a Firebase
-      if (canalActivoTipo === 'CLOUD' && firebaseUrlActiva) {
-        try {
-          actualizarEstadoSyncComando('SENDING', `Nube: ${comando}...`);
-          const res = await fetch(`${firebaseUrlActiva}/riego_r4/comando.json`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(comando)
-          });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          actualizarEstadoSyncComando('CONFIRMED', `Enviado Nube: ${comando}`);
-          registrarLog(`☁️ Comando enviado a la nube: ${comando}`, 'info');
-          return true;
-        } catch (err) {
-          actualizarEstadoSyncComando('FAILED', `Error Nube: ${comando}`);
-          registrarLog(`❌ Error enviando comando a la nube: ${err.message}`, 'danger');
-          return false;
-        }
+    function generarRecomendacionIA() {
+      const hum = document.getElementById('valSueloTxt').innerText;
+      const temp = document.getElementById('valTempTxt').innerText;
+      const score = document.getElementById('txtScoreVal').innerText;
+      const aut = document.getElementById('txtAutonomia').innerText;
+      const etapaTxt = document.getElementById('txtCultivoEtapaActiva').innerText;
+      const idCultivo = etapaFenologicaActual.idCultivo || parseInt(document.getElementById('selectCultivo').value, 10) || 1;
+      const numEtapa = etapaFenologicaActual.numEtapa || parseInt(document.getElementById('selectEtapa').value, 10) || 1;
+      const estadoEtapa = obtenerEstadoRecomendacionEtapa(idCultivo, numEtapa);
+
+      let avisoFenologico = '';
+      if (estadoEtapa.cumplida) {
+        avisoFenologico = estadoEtapa.esUltimaEtapa
+          ? ` El cultivo ya cumplió ${estadoEtapa.diasEtapa} días de maduración y está listo para cosecha.`
+          : ` Además, ya cumplió ${estadoEtapa.diasEtapa} de ${estadoEtapa.diasSugeridos} días sugeridos en la etapa ${estadoEtapa.etapaSafe}, por lo que te sugiero evaluar el avance a la etapa ${estadoEtapa.etapaSafe + 1}.`;
       }
 
-      // Flujo Bluetooth BLE con ACK estricto
-      if (!bluetoothDevice || !bluetoothDevice.gatt || !bluetoothDevice.gatt.connected || !comandoCharacteristic) {
-        registrarLog(`⚠️ No conectado: Conecta Bluetooth BLE o WiFi · Nube 24/7 para enviar "${comando}"`, 'warn');
-        actualizarEstadoSyncComando('FAILED', 'Sin conexión activa');
-        return false;
-      }
-
-      if (comandoPendiente) {
-        registrarLog(`⏳ Esperando confirmación del comando anterior (${comandoPendiente.comando})...`, 'warn');
-        return false;
-      }
-
-      if (comando.startsWith('SET_ETAPA:')) {
-        const partes = comando.slice(10).split(',');
-        const check = validarCultivoYEtapaFenologica(partes[0], partes[1]);
-        if (!check.valido) {
-          registrarLog(`⚠️ Comando bloqueado: ${check.motivo}`, 'warn');
-          actualizarEstadoSyncComando('FAILED', 'Etapa inválida');
-          return false;
-        }
-      }
-
-      const tokenActual = ++secuenciaComandoId;
-      if (comando.startsWith('SET_ETAPA:')) {
-        const p = comando.slice(10).split(',');
-        ultimaSolicitudCambioPerfil = { tipo: 'SET_ETAPA', idCultivo: parseInt(p[0], 10), numEtapa: parseInt(p[1], 10) };
-      } else if (comando.startsWith('SET_HUM:')) {
-        const p = comando.slice(8).split(',');
-        ultimaSolicitudCambioPerfil = { tipo: 'SET_HUM', min: parseFloat(p[0]), max: parseFloat(p[1]) };
-      } else {
-        ultimaSolicitudCambioPerfil = null;
-      }
-
-      actualizarEstadoSyncComando('SENDING', `Enviando: ${comando}...`);
-
-      const ackPromise = new Promise(resolve => {
-        const timeout = setTimeout(() => {
-          if (comandoPendiente && comandoPendiente.token === tokenActual) {
-            comandoPendiente = null;
-            registrarLog(`⚠️ Sin confirmación (timeout) de Arduino para: ${comando}`, 'warn');
-            actualizarEstadoSyncComando('FAILED', `Sin respuesta: ${comando}`);
-          }
-          resolve(false);
-        }, 3500);
-        comandoPendiente = { token: tokenActual, comando, resolve, timeout };
-      });
-
-      try {
-        await comandoCharacteristic.writeValue(new TextEncoder('utf-8').encode(comando));
-        registrarLog(`📤 Comando enviado: ${comando}`, 'info');
-        return await ackPromise;
-      } catch (e) {
-        if (comandoPendiente && comandoPendiente.token === tokenActual) {
-          clearTimeout(comandoPendiente.timeout);
-          comandoPendiente = null;
-        }
-        actualizarEstadoSyncComando('FAILED', `Error TX: ${comando}`);
-        registrarLog(`Error enviando comando: ${e}`, 'danger');
-        return false;
-      }
+      const frase = `Reporte de inteligencia artificial: ${etapaTxt.replace(/^[^\w]+/, '')}. Humedad en ${hum}, temperatura ambiental en ${temp} y nivel de salud general en ${score}. ${aut}.${avisoFenologico}`;
+      document.getElementById('txtIASuggestion').innerText = "🤖 " + frase;
+      hablarRespuesta(frase, true);
     }
 
-    function abrirHistorialIndexedDB() {
-      if (!('indexedDB' in window)) return Promise.resolve(null);
-      if (historialDBPromise) return historialDBPromise;
+    function abrirModal(id) { document.getElementById(id).style.display = 'flex'; }
+    function cerrarModales() { document.querySelectorAll('.modal-overlay').forEach(m => m.style.display = 'none'); }
 
-      historialDBPromise = new Promise(resolve => {
-        try {
-          const req = indexedDB.open('RiegoR4HistorialDB', 1);
-          req.onupgradeneeded = (e) => {
-            const db = e.target.result;
-            if (!db.objectStoreNames.contains('telemetria')) {
-              const store = db.createObjectStore('telemetria', { keyPath: 'id', autoIncrement: true });
-              store.createIndex('ts', 'ts', { unique: false });
-            }
-          };
-          req.onsuccess = (e) => resolve(e.target.result);
-          req.onerror = () => resolve(null);
-        } catch (err) {
-          resolve(null);
-        }
-      });
-      return historialDBPromise;
-    }
-
-    function guardarRegistroHistorialDB(registro) {
-      abrirHistorialIndexedDB().then(db => {
-        if (!db) return;
-        try {
-          const tx = db.transaction('telemetria', 'readwrite');
-          const store = tx.objectStore('telemetria');
-          store.add(registro);
-          const countReq = store.count();
-          countReq.onsuccess = () => {
-            const exceso = countReq.result - 5000;
-            if (exceso > 0) {
-              let borrados = 0;
-              store.openCursor().onsuccess = (ev) => {
-                const cursor = ev.target.result;
-                if (cursor && borrados < exceso) {
-                  cursor.delete();
-                  borrados++;
-                  cursor.continue();
-                }
-              };
-            }
-          };
-        } catch (e) {}
-      });
-    }
-
-    function cargarHistorialPersistente() {
-      historialCargaPromise = abrirHistorialIndexedDB().then(db => {
-        if (!db) return [];
-        return new Promise(resolve => {
-          try {
-            const tx = db.transaction('telemetria', 'readonly');
-            const req = tx.objectStore('telemetria').getAll();
-            req.onsuccess = () => {
-              const rows = Array.isArray(req.result) ? req.result : [];
-              historialDatos = rows.slice(-5000);
-              resolve(historialDatos);
-            };
-            req.onerror = () => resolve([]);
-          } catch (e) {
-            resolve([]);
-          }
-        });
-      });
-      return historialCargaPromise;
-    }
-
-    async function exportarCSV() {
-      await historialCargaPromise;
-      if (historialDatos.length === 0) {
-        alert("Aún no hay registros guardados en el historial para exportar.");
-        return;
-      }
-      let csv = "\uFEFFHora,Cultivo,Etapa,Hum_Suelo(%),Temp(C),Hum_Aire(%),Tanque(%),Flujo(L/m),Vol_Acum(L),OPEX(S/),Bomba\n";
-      historialDatos.forEach(r => {
-        csv += `${r.hora},"${r.cultivo}",${r.etapa},${r.humSuelo},${r.temp},${r.humAire},${r.pctTanque},${r.flujo},${r.volAcumuladoL},${r.opex},${r.bomba}\n`;
-      });
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = `Riego_Fenologico_${new Date().toISOString().slice(0,10)}.csv`;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      registrarLog(`📥 Archivo CSV exportado (${historialDatos.length} registros históricos).`, 'success');
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      cargarHistorialPersistente();
+    window.onload = () => {
+      initChart();
       crearGrillaLED12x8();
       poblarSelectEtapas(1, 1);
       actualizarTarjetaFenologica(1, 1);
-      actualizarCieloDiagnosticoSuelo(ultimaTemperaturaSueloUI);
-      initGraficos();
+      actualizarCieloDiagnosticoSuelo();
+      actualizarEstadoPanelClima();
       inicializarTema();
-
-      setInterval(() => {
-        actualizarCieloDiagnosticoSuelo(ultimaTemperaturaSueloUI);
-        const svgBox = document.getElementById('phenoSvgContainer');
-        if (svgBox) {
-          const idCult = etapaFenologicaActual.idCultivo || 1;
-          const numEt = etapaFenologicaActual.numEtapa || 1;
-          const cultInfo = CATALOGO_CULTIVOS[idCult] || CATALOGO_CULTIVOS[1];
-          svgBox.innerHTML = obtenerSVGPlantaFenologica(idCult, numEt, cultInfo.etapas.length);
-        }
-      }, 60000);
+      inicializarAgendadoresGuardados();
+      initReconocimientoVoz();
+      cargarHistorialDesdeDB();
+      supervisarEstadoTelemetriaBLE();
 
       setInterval(() => {
         supervisarEstadoTelemetriaBLE();
-        actualizarPanelEstadoClima();
+        actualizarEstadoPanelClima();
+        actualizarCieloDiagnosticoSuelo();
       }, 1000);
-      supervisarEstadoTelemetriaBLE();
-      actualizarPanelEstadoClima();
-
-      const fertSaved = JSON.parse(localStorage.getItem('fertirriegoConfig') || 'null');
-      if (fertSaved) {
-        proximoFertirriegoFecha = fertSaved.proximo || null;
-        fertirriegoActivo = Boolean(fertSaved.activo);
-        if (fertSaved.fertilizante) document.getElementById('selectFertilante').value = fertSaved.fertilizante;
-        if (fertSaved.dias) document.getElementById('inputFertInterval').value = fertSaved.dias;
-      }
-      actualizarBotonFertirriego();
-
-      const blockSaved = JSON.parse(localStorage.getItem('horarioBloqueoConfig') || 'null');
-      if (blockSaved) {
-        horarioBloqueo = { inicio: blockSaved.inicio || "22:00", fin: blockSaved.fin || "06:00" };
-        horarioBloqueoActivo = Boolean(blockSaved.activo);
-        document.getElementById('timeBlockStart').value = horarioBloqueo.inicio;
-        document.getElementById('timeBlockEnd').value = horarioBloqueo.fin;
-      }
-      actualizarBotonHorarioBloqueo();
-    });
+      setInterval(() => {
+        actualizarTarjetaFenologica(etapaFenologicaActual.idCultivo, etapaFenologicaActual.numEtapa);
+      }, 60000);
+    };
   </script>
 </body>
 </html>
