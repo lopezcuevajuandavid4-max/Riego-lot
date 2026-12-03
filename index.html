@@ -2074,6 +2074,240 @@ body.forced-mobile-view .phenology-grid { grid-template-columns: 1fr !important;
       </div>
     </header>
 
+<!-- TARJETA DE ESTADO DE RED Y CONTROL DE RADIO DEL ARDUINO R4 WIFI (TONO OSCURO UNIFORME) -->
+    <section id="tarjeta-estado-red-arduino" style="border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:12px 16px;margin:10px 0 14px 0;background:#0d1015;color:#e5e7eb;box-shadow:0 4px 14px rgba(0,0,0,0.35);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.08);">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#3b82f6;"></span>
+          <span style="font-size:0.82rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:#f3f4f6;">Red y Radio del Arduino R4</span>
+          <span id="arduino-detalle-estado" style="font-size:0.75rem;color:#9ca3af;">Estado: -- | Modo: --</span>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span id="badge-estado-arduino" style="padding:3px 10px;border-radius:999px;font-size:0.72rem;font-weight:700;letter-spacing:0.03em;background:#262b34;color:#e5e7eb;border:1px solid rgba(255,255,255,0.1);">
+            ESPERANDO DATOS
+          </span>
+          <button type="button" id="btn-cmd-modo-wifi" style="padding:5px 11px;border:1px solid rgba(255,255,255,0.06);border-radius:7px;background:#12161c;color:#6b7280;font-size:0.75rem;font-weight:700;cursor:pointer;opacity:0.52;">
+            MODO_WIFI
+          </button>
+          <button type="button" id="btn-cmd-modo-ble" style="padding:5px 11px;border:1px solid rgba(255,255,255,0.06);border-radius:7px;background:#12161c;color:#6b7280;font-size:0.75rem;font-weight:700;cursor:pointer;opacity:0.52;">
+            MODO_BLE
+          </button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:10px;">
+        <div style="padding:8px 10px;border-radius:8px;background:#151921;border:1px solid rgba(255,255,255,0.06);">
+          <div style="font-size:0.68rem;color:#9ca3af;text-transform:uppercase;">Red Activa (SSID)</div>
+          <div id="arduino-ssid" style="font-size:0.92rem;font-weight:700;margin-top:2px;color:#f3f4f6;">--</div>
+        </div>
+
+        <div style="padding:8px 10px;border-radius:8px;background:#151921;border:1px solid rgba(255,255,255,0.06);">
+          <div style="font-size:0.68rem;color:#9ca3af;text-transform:uppercase;">Señal WiFi (RSSI)</div>
+          <div id="arduino-rssi" style="font-size:0.92rem;font-weight:700;margin-top:2px;color:#f3f4f6;">-- dBm</div>
+        </div>
+
+        <div style="padding:8px 10px;border-radius:8px;background:#151921;border:1px solid rgba(255,255,255,0.06);">
+          <div style="font-size:0.68rem;color:#9ca3af;text-transform:uppercase;">Hora / Historial Nube</div>
+          <div id="arduino-hora-val" style="font-size:0.92rem;font-weight:700;margin-top:2px;color:#f3f4f6;">--</div>
+        </div>
+
+        <div style="padding:8px 10px;border-radius:8px;background:#151921;border:1px solid rgba(255,255,255,0.06);">
+          <div style="font-size:0.68rem;color:#9ca3af;text-transform:uppercase;">Último Reporte</div>
+          <div id="arduino-ultima-vez" style="font-size:0.92rem;font-weight:700;margin-top:2px;color:#f3f4f6;">--</div>
+        </div>
+      </div>
+
+      <div id="arduino-cmd-feedback" style="margin-top:8px;font-size:0.75rem;color:#93c5fd;min-height:1em;"></div>
+    </section>
+
+    <script>
+    (function() {
+      const BASE_URL = "https://sistema-de-riego-2c06a-default-rtdb.firebaseio.com/JuanDavidOFC15/riego_r4";
+      const URL_ESTADO_RED = `${BASE_URL}/estado_red.json`;
+      const URL_COMANDO = `${BASE_URL}/comando.json`;
+
+      let ultimoCambioFirebaseMs = 0;
+      let ultimoPayloadStr = "";
+      let ultimoDataRecibido = null;
+      let modoPendienteManual = null; // "WIFI" o "BLE" mientras espera confirmación
+
+      function aplicarEstadoVisualBotones(estadoActivo) {
+        // estadoActivo puede ser: "WIFI_ON", "BLE_ON" o "NINGUNO"
+        const btnWifi = document.getElementById("btn-cmd-modo-wifi");
+        const btnBle  = document.getElementById("btn-cmd-modo-ble");
+        if (!btnWifi || !btnBle) return;
+
+        // Estado APAGADO base para ambos
+        btnWifi.textContent = "MODO_WIFI";
+        btnWifi.style.background = "#12161c";
+        btnWifi.style.color = "#6b7280";
+        btnWifi.style.border = "1px solid rgba(255,255,255,0.06)";
+        btnWifi.style.boxShadow = "none";
+        btnWifi.style.opacity = "0.52";
+
+        btnBle.textContent = "MODO_BLE";
+        btnBle.style.background = "#12161c";
+        btnBle.style.color = "#6b7280";
+        btnBle.style.border = "1px solid rgba(255,255,255,0.06)";
+        btnBle.style.boxShadow = "none";
+        btnBle.style.opacity = "0.52";
+
+        if (estadoActivo === "WIFI_ON") {
+          btnWifi.textContent = "● MODO_WIFI";
+          btnWifi.style.background = "#164228";
+          btnWifi.style.color = "#dcfce7";
+          btnWifi.style.border = "1.5px solid #4ade80";
+          btnWifi.style.boxShadow = "0 0 12px rgba(74, 222, 128, 0.28)";
+          btnWifi.style.opacity = "1";
+        } else if (estadoActivo === "BLE_ON") {
+          btnBle.textContent = "● MODO_BLE";
+          btnBle.style.background = "#173563";
+          btnBle.style.color = "#dbeafe";
+          btnBle.style.border = "1.5px solid #60a5fa";
+          btnBle.style.boxShadow = "0 0 12px rgba(96, 165, 250, 0.30)";
+          btnBle.style.opacity = "1";
+        }
+      }
+
+      function resolverEstadoBotonesDesdeDatos(data) {
+        if (modoPendienteManual === "BLE") return "BLE_ON";
+        if (modoPendienteManual === "WIFI") return "WIFI_ON";
+
+        if (!data || typeof data !== "object") return "NINGUNO";
+
+        const conectado = Boolean(data.wifi_conectado);
+        const modoBle = Boolean(data.modo_ble);
+
+        if (modoBle) return "BLE_ON";
+        if (conectado) return "WIFI_ON";
+        return "NINGUNO";
+      }
+
+      function pintarEstadoArduino(data) {
+        ultimoDataRecibido = data;
+        const badge = document.getElementById("badge-estado-arduino");
+        const ssidEl = document.getElementById("arduino-ssid");
+        const rssiEl = document.getElementById("arduino-rssi");
+        const horaEl = document.getElementById("arduino-hora-val");
+        const detEl  = document.getElementById("arduino-detalle-estado");
+
+        if (!data || typeof data !== "object") {
+          badge.textContent = "SIN REPORTE";
+          badge.style.background = "#3b2314";
+          badge.style.color = "#fdba74";
+          ssidEl.textContent = "--";
+          rssiEl.textContent = "-- dBm";
+          horaEl.textContent = "--";
+          detEl.textContent = "Aún no se recibe /estado_red.json desde el Arduino.";
+          aplicarEstadoVisualBotones(resolverEstadoBotonesDesdeDatos(null));
+          return;
+        }
+
+        const conectado = Boolean(data.wifi_conectado);
+        const modoBle = Boolean(data.modo_ble);
+        const horaValida = Boolean(data.hora_valida);
+        const estadoTxt = data.estado_wifi || "DESCONOCIDO";
+        const ssidTxt = data.ssid || "SIN_RED";
+        const rssiVal = Number.isFinite(Number(data.rssi)) ? Number(data.rssi) : 0;
+        const segSinCambio = ultimoCambioFirebaseMs
+          ? Math.max(0, Math.floor((Date.now() - ultimoCambioFirebaseMs) / 1000))
+          : 0;
+
+        if (modoPendienteManual === "BLE" && modoBle) {
+          modoPendienteManual = null;
+        } else if (modoPendienteManual === "WIFI" && !modoBle) {
+          modoPendienteManual = null;
+        }
+
+        aplicarEstadoVisualBotones(resolverEstadoBotonesDesdeDatos(data));
+
+        if (modoBle) {
+          badge.textContent = segSinCambio > 10 ? "MODO BLE (SIN NUBE)" : "MODO BLE (WIFI OFF)";
+          badge.style.background = "#172b4d";
+          badge.style.color = "#93c5fd";
+        } else if (conectado) {
+          badge.textContent = "WIFI CONECTADO";
+          badge.style.background = "#143622";
+          badge.style.color = "#86efac";
+        } else {
+          badge.textContent = "WIFI DESCONECTADO";
+          badge.style.background = "#3f1717";
+          badge.style.color = "#fca5a5";
+        }
+
+        ssidEl.textContent = conectado ? ssidTxt : "SIN CONEXIÓN";
+        rssiEl.textContent = conectado ? `${rssiVal} dBm` : "0 dBm";
+        horaEl.textContent = horaValida ? "VÁLIDA (OK)" : "SIN HORA";
+        detEl.textContent = modoBle
+          ? `Radio activo: BLE (WiFi apagado) | Último estado nube: ${estadoTxt}`
+          : `Radio activo: WiFi | Estado: ${estadoTxt}`;
+      }
+
+      function actualizarAntiguedad() {
+        const ultEl = document.getElementById("arduino-ultima-vez");
+        if (!ultimoCambioFirebaseMs) {
+          ultEl.textContent = "--";
+          return;
+        }
+        const seg = Math.max(0, Math.floor((Date.now() - ultimoCambioFirebaseMs) / 1000));
+        ultEl.textContent = seg < 60 ? `hace ${seg} s` : `hace ${Math.floor(seg / 60)} min`;
+        if (ultimoDataRecibido) {
+          pintarEstadoArduino(ultimoDataRecibido);
+        }
+      }
+
+      async function enviarComandoRadio(comando) {
+        const fbEl = document.getElementById("arduino-cmd-feedback");
+        modoPendienteManual = comando === "MODO_BLE" ? "BLE" : "WIFI";
+        aplicarEstadoVisualBotones(modoPendienteManual === "BLE" ? "BLE_ON" : "WIFI_ON");
+
+        fbEl.textContent = `Enviando ${comando} a Firebase...`;
+        try {
+          const resp = await fetch(URL_COMANDO, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(comando)
+          });
+          if (!resp.ok) {
+            fbEl.textContent = `Error al enviar ${comando} (HTTP ${resp.status}).`;
+            return;
+          }
+          fbEl.textContent = `Comando ${comando} enviado a /comando.json.`;
+        } catch (err) {
+          fbEl.textContent = `Error de red al enviar ${comando}.`;
+        }
+      }
+
+      async function consultarEstadoRed() {
+        try {
+          const resp = await fetch(`${URL_ESTADO_RED}?t=${Date.now()}`, { cache: "no-store" });
+          if (!resp.ok) return;
+          const data = await resp.json();
+          const serial = JSON.stringify(data || {});
+          if (serial !== ultimoPayloadStr) {
+            ultimoPayloadStr = serial;
+            ultimoCambioFirebaseMs = Date.now();
+          }
+          pintarEstadoArduino(data);
+        } catch (err) {
+          // Mantiene la última lectura visible si hay corte de red
+        }
+      }
+
+      document.getElementById("btn-cmd-modo-wifi").addEventListener("click", function() {
+        enviarComandoRadio("MODO_WIFI");
+      });
+      document.getElementById("btn-cmd-modo-ble").addEventListener("click", function() {
+        enviarComandoRadio("MODO_BLE");
+      });
+
+      setInterval(consultarEstadoRed, 2500);
+      setInterval(actualizarAntiguedad, 1000);
+      consultarEstadoRed();
+    })();
+    </script>
+
     <!-- BANNER DE CONFIGURACIÓN PENDIENTE (INFILTRACIÓN PROTEGIDA) -->
     <div id="bannerConfigPendiente" class="pending-banner">
       <span id="txtBannerPendiente">Cambio de etapa registrado. Se aplicará automáticamente al finalizar el pulso o periodo de infiltración en curso.</span>
