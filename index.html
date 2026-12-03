@@ -3450,6 +3450,8 @@ body.forced-mobile-view .phenology-grid { grid-template-columns: 1fr !important;
       const btnDisc = document.getElementById('btnDisconnectCloud');
       if (btnConn) btnConn.innerText = 'Sincronizando...';
 
+let ultimaRespuestaCloudProcesada = '';
+
       const leerNube = async () => {
         if (canalActivoTipo !== 'CLOUD' || !firebaseUrlActiva) return;
         try {
@@ -3458,6 +3460,27 @@ body.forced-mobile-view .phenology-grid { grid-template-columns: 1fr !important;
           const trama = await res.json();
           if (typeof trama === 'string' && trama.includes(',')) {
             procesarTramaCruda(trama);
+          }
+
+          if (comandoPendiente) {
+            const resResp = await fetch(`${firebaseUrlActiva}/riego_r4/respuesta.json`, { cache: 'no-store' });
+            if (resResp.ok) {
+              const msgResp = await resResp.json();
+              if (typeof msgResp === 'string' && msgResp.trim() !== '' && msgResp !== ultimaRespuestaCloudProcesada) {
+                ultimaRespuestaCloudProcesada = msgResp;
+                const upper = msgResp.trim().toUpperCase();
+                if (upper.includes('ERROR:')) {
+                  registrarLog(`❌ Arduino (Nube) rechazó comando: ${msgResp.trim()}`, 'danger');
+                } else if (upper.includes('PENDIENTE:')) {
+                  registrarLog(`⏳ Arduino (Nube): ${msgResp.trim()}`, 'warn');
+                  cambioEtapaPendienteEnArduino = true;
+                  mostrarBannerPendiente(true, msgResp.trim());
+                } else {
+                  registrarLog(`☁️ Arduino confirmó: ${msgResp.trim()}`, 'success');
+                }
+                resolverComandoPendientePorRespuesta(msgResp.trim());
+              }
+            }
           }
         } catch (err) {
           registrarLog(`☁️ Error leyendo telemetría en la nube: ${err.message}`, 'warn');
@@ -5619,6 +5642,7 @@ body.forced-mobile-view .phenology-grid { grid-template-columns: 1fr !important;
         else if (pendiente.baseCmd.startsWith('CLIMA_LLUVIA:') && upper.includes('CLIMA')) coincide = true;
         else if (pendiente.baseCmd.startsWith('TARIFAS:') && upper.includes('TARIFAS')) coincide = true;
         else if (pendiente.baseCmd === 'GET_STATUS' && upper.includes('ESTADO:')) coincide = true;
+else if (upper.startsWith('OK:') || upper.startsWith('ERROR:') || upper.startsWith('PENDIENTE:')) coincide = true;
       }
 
       if (!coincide) return false;
